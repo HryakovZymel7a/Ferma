@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>Деревенская Ферма: Птица и Скот (v0.1)</title>
+<title>Деревенская Ферма: Птица и Скот (v0.2)</title>
 <style>
   * {
     box-sizing: border-box;
@@ -135,35 +135,37 @@
     gap: 8px;
   }
   .hud-pill {
-    background: rgba(20, 26, 20, 0.78);
+    background: rgba(18, 24, 18, 0.78);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
-    border: 1px solid rgba(255, 245, 220, 0.18);
+    border: 1px solid rgba(255, 245, 220, 0.2);
     border-radius: 12px;
     padding: 6px 12px;
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 13px;
+    gap: 9px;
+    font-size: 12.5px;
     font-weight: 600;
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     pointer-events: auto;
+    flex-wrap: wrap;
   }
   .hud-val { color: #f6d57a; }
   .hud-cold { color: #8ad6ff; }
   .hud-warm { color: #ffb36b; }
+  .hud-time { color: #e2ecd9; font-variant-numeric: tabular-nums; }
   .hud-right {
     display: flex;
     gap: 6px;
     align-items: center;
   }
   .icon-btn {
-    background: rgba(20, 26, 20, 0.8);
+    background: rgba(18, 24, 18, 0.82);
     border: 1px solid rgba(255, 245, 220, 0.22);
     color: #f4f1e8;
     border-radius: 10px;
     padding: 6px 10px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
     pointer-events: auto;
@@ -213,7 +215,7 @@
     height: 8px;
     margin: -4px 0 0 -4px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.78);
     border: 1.5px solid rgba(0, 0, 0, 0.65);
     z-index: 40;
     pointer-events: none;
@@ -240,13 +242,13 @@
   }
   #interact-wrap.visible { display: flex; }
   #interact-info {
-    background: rgba(18, 24, 18, 0.85);
-    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(18, 24, 18, 0.88);
+    border: 1px solid rgba(255,255,255,0.22);
     border-radius: 10px;
     padding: 5px 12px;
     font-size: 12px;
     text-align: center;
-    max-width: 300px;
+    max-width: 310px;
   }
   #interact-title { font-weight: 700; color: #f6d57a; font-size: 13px; }
   #interact-sub { color: #d5dfd1; font-size: 11px; margin-top: 2px; }
@@ -255,7 +257,7 @@
     padding: 11px 24px;
     border-radius: 999px;
     border: 2px solid #f6d57a;
-    background: linear-gradient(180deg, rgba(66,118,52,0.95), rgba(40,78,32,0.95));
+    background: linear-gradient(180deg, rgba(66,118,52,0.96), rgba(40,78,32,0.96));
     color: #fff;
     font-size: 14px;
     font-weight: 700;
@@ -291,8 +293,8 @@
     width: 114px;
     height: 114px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    border: 2px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.11);
+    border: 2px solid rgba(255, 255, 255, 0.28);
     pointer-events: none;
     z-index: 30;
     display: flex;
@@ -303,8 +305,8 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.85), rgba(200,210,195,0.45));
-    border: 2px solid rgba(255,255,255,0.7);
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.88), rgba(200,210,195,0.45));
+    border: 2px solid rgba(255,255,255,0.72);
     transform: translate(0px, 0px);
     box-shadow: 0 3px 10px rgba(0,0,0,0.35);
   }
@@ -321,7 +323,7 @@
     pointer-events: none;
   }
   .status-chip {
-    background: rgba(20, 26, 20, 0.72);
+    background: rgba(18, 24, 18, 0.74);
     border: 1px solid rgba(255,255,255,0.14);
     border-radius: 8px;
     padding: 3px 8px;
@@ -331,11 +333,11 @@
   }
   .status-chip.alert {
     border-color: rgba(255, 118, 92, 0.7);
-    background: rgba(78, 26, 18, 0.82);
+    background: rgba(78, 26, 18, 0.84);
     color: #ffd3c7;
   }
 
-  /* Модальные окна (Ноутбук, Инкубатор, Осмотр животного, Отчет дня) */
+  /* Модальные окна */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -568,7 +570,7 @@
 <!-- Экран загрузки -->
 <div id="loading-screen">
   <div class="load-title">Деревенская Ферма: Птица и Скот</div>
-  <div class="load-sub">Версия 0.1 • Реалистичная селекция, инкубация и 4 сезона</div>
+  <div class="load-sub">Версия 0.2 • Живое небо, закаты, 3D-модели и селекция</div>
   <div class="load-bar-wrap"><div id="load-bar"></div></div>
   <div id="load-status">Инициализация 3D-мира...</div>
   <button id="start-btn">Начать игру</button>
@@ -586,6 +588,8 @@
 <div id="hud-top">
   <div class="hud-pill">
     <span id="hud-season">🌱 Весна • День 1</span>
+    <span>|</span>
+    <span id="hud-time" class="hud-time">🌅 07:30</span>
     <span>|</span>
     <span id="hud-temp" class="hud-warm">+14°C</span>
     <span>|</span>
@@ -685,6 +689,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { Sky } from 'three/addons/objects/Sky.js';
 
 /* ============================================================================
    1. КОНСТАНТЫ, ПОРОДЫ, СЕЗОНЫ И БАЛАНС
@@ -694,21 +699,13 @@ const SAVE_KEY = 'village_farm_v01_save';
 
 const SEASONS = [
   { id: 'spring', name: 'Весна', icon: '🌱', days: 10, tempMin: 7, tempMax: 16,
-    sky: 0x8ec5e8, fog: 0x9ecce6, fogNear: 28, fogFar: 82,
-    sunColor: 0xfff4d6, sunInt: 1.45, hemiSky: 0x9ad0f5, hemiGround: 0x566341,
-    groundTint: 0xaab892, snow: false },
+    groundTint: 0xc2d1aa, beddingTint: 0xb8a384, fogDensity: 0.0085, maxSunElev: 52, snow: false },
   { id: 'summer', name: 'Лето', icon: '☀️', days: 10, tempMin: 20, tempMax: 29,
-    sky: 0x6db5eb, fog: 0x98cef2, fogNear: 34, fogFar: 88,
-    sunColor: 0xfff8dc, sunInt: 1.7, hemiSky: 0x89c8fa, hemiGround: 0x6b6c42,
-    groundTint: 0xc2c79a, snow: false },
+    groundTint: 0xd0d6a8, beddingTint: 0xc9b28d, fogDensity: 0.0068, maxSunElev: 64, snow: false },
   { id: 'autumn', name: 'Осень', icon: '🍂', days: 10, tempMin: 1, tempMax: 11,
-    sky: 0x9caab3, fog: 0xadb3ae, fogNear: 22, fogFar: 72,
-    sunColor: 0xffd5a1, sunInt: 1.15, hemiSky: 0xb6c0c7, hemiGround: 0x695238,
-    groundTint: 0xb5956c, snow: false },
+    groundTint: 0xc4a076, beddingTint: 0xa6815b, fogDensity: 0.0115, maxSunElev: 38, snow: false },
   { id: 'winter', name: 'Зима', icon: '❄️', days: 10, tempMin: -17, tempMax: -5,
-    sky: 0xbcd0df, fog: 0xc8d8e6, fogNear: 18, fogFar: 65,
-    sunColor: 0xddeeff, sunInt: 1.05, hemiSky: 0xd2e4f2, hemiGround: 0x99a8b8,
-    groundTint: 0xe6eef5, snow: true }
+    groundTint: 0xeaf2fa, beddingTint: 0xcad3dc, fogDensity: 0.013, maxSunElev: 24, snow: true }
 ];
 
 const SPECIES_INFO = {
@@ -716,7 +713,7 @@ const SPECIES_INFO = {
     name: 'Индейка', plural: 'Индейки', icon: '🦃',
     adultAge: 14, maxWeightBonusM: 1.38,
     baseHeight: 0.78, modelKey: 'turkey', animName: 'Animation',
-    penBounds: { minX: 4.5, maxX: 19.5, minZ: -15.5, maxZ: -1.5 },
+    penBounds: { minX: 4.8, maxX: 19.2, minZ: -13.2, maxZ: -1.8 },
     maxCapacity: 14,
     feedType: 'grain', feedPerDay: 0.35
   },
@@ -724,7 +721,7 @@ const SPECIES_INFO = {
     name: 'Кролик', plural: 'Кролики', icon: '🐇',
     adultAge: 10, maxWeightBonusM: 1.08,
     baseHeight: 0.34, modelKey: 'rabbit', animName: null,
-    penBounds: { minX: -19.5, maxX: -8.5, minZ: 9.0, maxZ: 18.5 },
+    penBounds: { minX: -19.2, maxX: -8.8, minZ: 12.0, maxZ: 18.8 },
     maxCapacity: 12,
     feedType: 'grain', feedPerDay: 0.2
   },
@@ -732,7 +729,7 @@ const SPECIES_INFO = {
     name: 'Коза', plural: 'Козы', icon: '🐐',
     adultAge: 18, maxWeightBonusM: 1.25,
     baseHeight: 0.94, modelKey: 'goat', animName: 'rigAction',
-    penBounds: { minX: 6.5, maxX: 21.5, minZ: 8.5, maxZ: 21.5 },
+    penBounds: { minX: 6.8, maxX: 21.2, minZ: 8.8, maxZ: 19.8 },
     maxCapacity: 8,
     feedType: 'hay', feedPerDay: 0.8
   }
@@ -807,40 +804,37 @@ const BREEDS = {
 function createDefaultState() {
   return {
     day: 1,
-    seasonIndex: 0, // 0 Весна, 1 Лето, 2 Осень, 3 Зима
+    seasonIndex: 0,
     dayInSeason: 1,
+    timeHours: 7.5, // 6.5 (рассвет) .. 21.5 (синие сумерки)
     tempC: 13,
     money: 15000,
     nextAnimalId: 10,
     nextBloodlineId: 10,
 
-    // Склад
     inventory: {
-      grain: 35,        // кг комбикорма/зерна
-      hay: 25,          // кг сена для коз
-      vitamins: 6,      // порций витаминных добавок
-      eggsNormal: 0,    // столовые яйца
-      eggsFertile: [],  // { id, breedA, breedB, bloodA, bloodB, inbred }
+      grain: 35,
+      hay: 25,
+      vitamins: 6,
+      eggsNormal: 0,
+      eggsFertile: [],
       milkLiters: 0,
       milkPremiumLiters: 0
     },
 
-    // Дом и оборудование
     house: {
       stoveOn: false,
-      incubatorTemp: 37.6, // оптимум 37.5..37.8
-      incubatorSlots: [],  // { id, breedA, breedB, bloodA, bloodB, inbred, daysDone, daysTotal: 7, quality: 100 }
-      brooderChicks: []    // { id, breedId, crossBreedId, sex, bloodline, inbred, daysLeft: 3 }
+      incubatorTemp: 37.6,
+      incubatorSlots: [],
+      brooderChicks: []
     },
 
-    // Состояние загонов
     pens: {
-      turkey: { feed: 75, water: 80, clean: 95, doorClosed: false, vitaminsActive: false, nestEggs: [] },
-      rabbit: { feed: 60, water: 70, clean: 95, doorClosed: false, vitaminsActive: false },
-      goat:   { feed: 60, water: 75, clean: 95, doorClosed: false, vitaminsActive: false }
+      turkey: { feed: 75, water: 80, clean: 95, doorClosed: false, gateClosed: true, vitaminsActive: false, nestEggs: [] },
+      rabbit: { feed: 60, water: 70, clean: 95, doorClosed: false, gateClosed: true, vitaminsActive: false },
+      goat:   { feed: 60, water: 75, clean: 95, doorClosed: false, gateClosed: true, vitaminsActive: false }
     },
 
-    // Стартовое поголовье (3 разные линии индеек для честного старта без инбридинга)
     animals: [
       {
         id: 1, species: 'turkey', name: 'Буран', breedId: 'north_caucasus', crossBreedId: null,
@@ -868,7 +862,16 @@ function loadState() {
     const raw = localStorage.getItem(SAVE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.animals && parsed.pens && parsed.house) return parsed;
+      if (parsed && parsed.animals && parsed.pens && parsed.house) {
+        // Совместимость со старыми сохранениями v0.1
+        if (typeof parsed.timeHours !== 'number') parsed.timeHours = 7.5;
+        ['turkey', 'rabbit', 'goat'].forEach(k => {
+          if (parsed.pens[k] && typeof parsed.pens[k].gateClosed !== 'boolean') {
+            parsed.pens[k].gateClosed = true;
+          }
+        });
+        return parsed;
+      }
     }
   } catch (e) {
     console.warn('Не удалось прочитать сохранение:', e);
@@ -919,9 +922,9 @@ function isAnimalAdult(a) {
 function getAnimalSalePrice(a) {
   const b = BREEDS[a.breedId];
   let price = a.weightKg * b.sellMult;
-  if (!a.crossBreedId && !a.inbred) price *= 1.15; // чистопородная надбавка
-  if (a.crossBreedId && !a.inbred) price *= 1.05;  // хороший F1 кросс
-  if (a.inbred) price *= 0.65;                     // штраф инбридинга
+  if (!a.crossBreedId && !a.inbred) price *= 1.15;
+  if (a.crossBreedId && !a.inbred) price *= 1.05;
+  if (a.inbred) price *= 0.65;
   price *= (0.4 + 0.6 * (a.health / 100));
   return Math.max(250, Math.round(price / 50) * 50);
 }
@@ -954,8 +957,15 @@ function makeName(species, sex) {
   return arr[Math.floor(Math.random() * arr.length)] + '-' + (state.nextAnimalId);
 }
 
+function formatGameTime(h) {
+  const hrs = Math.floor(h);
+  const mins = Math.floor((h - hrs) * 60);
+  const icon = h < 9.5 ? '🌅' : (h < 17.5 ? '☀️' : (h < 20.0 ? '🌇' : '🌆'));
+  return `${icon} ${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
+}
+
 /* ============================================================================
-   4. ИНИЦИАЛИЗАЦИЯ THREE.JS (ОПТИМИЗАЦИЯ 60 FPS)
+   4. THREE.JS: РЕНДЕРЕР, ПРОЦЕДУРНОЕ НЕБО (THREE.Sky), PMREM И СВЕТ
    ============================================================================ */
 
 const canvas = document.getElementById('game-canvas');
@@ -969,39 +979,153 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 0.95;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x8ec5e8);
-scene.fog = new THREE.Fog(0x9ecce6, 28, 82);
+const fog = new THREE.FogExp2(0xa8cbe0, 0.0085);
+scene.fog = fog;
 
-const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.12, 130);
+const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.12, 160);
 camera.rotation.order = 'YXZ';
 
-// Единственный DirectionalLight с мягкими тенями вокруг игрока + HemisphereLight
-const hemiLight = new THREE.HemisphereLight(0x9ad0f5, 0x566341, 0.85);
+// Процедурное небо THREE.Sky
+const sky = new Sky();
+sky.scale.setScalar(4500);
+scene.add(sky);
+
+// Отдельная мини-сцена для быстрого генератора отражений PMREMGenerator
+const pmremGenerator = new THREE.PMREMGenerator(renderer);
+pmremGenerator.compileEquirectangularShader();
+const pmremScene = new THREE.Scene();
+const pmremSky = new Sky();
+pmremSky.scale.setScalar(100);
+pmremScene.add(pmremSky);
+let currentEnvRT = null;
+let lastPmremElev = -999;
+let lastPmremAzim = -999;
+
+// Свет: 1 DirectionalLight (солнце с тенями 35м) + HemisphereLight
+const hemiLight = new THREE.HemisphereLight(0xa8d4f5, 0x5c6644, 0.7);
 scene.add(hemiLight);
 
-const dirLight = new THREE.DirectionalLight(0xfff4d6, 1.45);
+const dirLight = new THREE.DirectionalLight(0xfff4d6, 1.8);
 dirLight.castShadow = true;
 dirLight.shadow.mapSize.set(1024, 1024);
-dirLight.shadow.bias = -0.0007;
-dirLight.shadow.normalBias = 0.03;
-const dShadow = 22;
-dirLight.shadow.camera.left = -dShadow;
-dirLight.shadow.camera.right = dShadow;
-dirLight.shadow.camera.top = dShadow;
-dirLight.shadow.camera.bottom = -dShadow;
+dirLight.shadow.bias = -0.0006;
+dirLight.shadow.normalBias = 0.035;
+const SHADOW_RADIUS = 35;
+dirLight.shadow.camera.left = -SHADOW_RADIUS;
+dirLight.shadow.camera.right = SHADOW_RADIUS;
+dirLight.shadow.camera.top = SHADOW_RADIUS;
+dirLight.shadow.camera.bottom = -SHADOW_RADIUS;
 dirLight.shadow.camera.near = 2;
-dirLight.shadow.camera.far = 75;
+dirLight.shadow.camera.far = 110;
 scene.add(dirLight);
 scene.add(dirLight.target);
 
-const sunOffset = new THREE.Vector3(18, 28, 14);
+const sunDir = new THREE.Vector3();
+const sunColorMorning = new THREE.Color(0xffdcb8);
+const sunColorNoon    = new THREE.Color(0xfff8e8);
+const sunColorSunset  = new THREE.Color(0xff7d38);
+const sunColorDusk    = new THREE.Color(0x4b6399);
+
+const fogMorning = new THREE.Color(0xb6cde0);
+const fogNoon    = new THREE.Color(0x9bc7e6);
+const fogSunset  = new THREE.Color(0xe69563);
+const fogDusk    = new THREE.Color(0x283654);
+const fogWinter  = new THREE.Color(0xc8d8e8);
+
+const hemiSkyDay    = new THREE.Color(0x9ad0f8);
+const hemiSkySunset = new THREE.Color(0xf09c6e);
+const hemiSkyDusk   = new THREE.Color(0x3a5282);
+const hemiGndDay    = new THREE.Color(0x636e48);
+const hemiGndDusk   = new THREE.Color(0x242a2e);
+
+function updateSkyAndLighting(forcePMREM = false) {
+  const season = SEASONS[state.seasonIndex];
+  const h = state.timeHours;
+
+  const dayT = Math.max(0, Math.min(1, (h - 6.5) / 14.5));
+  let elevationDeg;
+  if (h <= 19.8) {
+    const sunT = Math.max(0, Math.min(1, (h - 6.3) / 13.5));
+    elevationDeg = -1.5 + Math.sin(sunT * Math.PI) * (season.maxSunElev + 1.5);
+  } else {
+    elevationDeg = -1.5 - ((h - 19.8) / 1.7) * 5.5;
+  }
+  const azimuthDeg = -110 + dayT * 210;
+
+  const phi = THREE.MathUtils.degToRad(90 - elevationDeg);
+  const theta = THREE.MathUtils.degToRad(azimuthDeg);
+  sunDir.setFromSphericalCoords(1, phi, theta);
+
+  const sunsetFactor = Math.exp(-Math.pow((h - 19.0) / 1.15, 2));
+  const morningFactor = Math.exp(-Math.pow((h - 7.1) / 1.4, 2));
+  const duskFactor = THREE.MathUtils.smoothstep(h, 19.3, 21.1);
+
+  const turbidity = 3.2 + sunsetFactor * 6.5 + morningFactor * 2.2 + (season.snow ? 1.4 : 0);
+  const rayleigh = 1.65 + sunsetFactor * 2.1 + duskFactor * 1.4;
+  const mieCoeff = 0.004 + sunsetFactor * 0.012 + morningFactor * 0.004;
+  const mieDirG = 0.78 + sunsetFactor * 0.14;
+
+  const setUniforms = (sObj) => {
+    const u = sObj.material.uniforms;
+    u['turbidity'].value = turbidity;
+    u['rayleigh'].value = rayleigh;
+    u['mieCoefficient'].value = mieCoeff;
+    u['mieDirectionalG'].value = mieDirG;
+    u['sunPosition'].value.copy(sunDir);
+  };
+  setUniforms(sky);
+  setUniforms(pmremSky);
+
+  const cSun = sunColorNoon.clone();
+  cSun.lerp(sunColorMorning, morningFactor * 0.75);
+  cSun.lerp(sunColorSunset, sunsetFactor * 0.95);
+  cSun.lerp(sunColorDusk, duskFactor);
+  dirLight.color.copy(cSun);
+
+  const dayInt = THREE.MathUtils.clamp((elevationDeg + 4) / 28, 0, 1);
+  dirLight.intensity = (season.snow ? 1.55 : 2.05) * dayInt * (1 - duskFactor * 0.75) + 0.18 * duskFactor;
+
+  const cHemiSky = hemiSkyDay.clone().lerp(hemiSkySunset, sunsetFactor * 0.85).lerp(hemiSkyDusk, duskFactor);
+  const cHemiGnd = hemiGndDay.clone().lerp(hemiGndDusk, duskFactor * 0.85);
+  if (season.snow) cHemiGnd.lerp(new THREE.Color(0x9fb2c4), 0.55);
+  hemiLight.color.copy(cHemiSky);
+  hemiLight.groundColor.copy(cHemiGnd);
+  hemiLight.intensity = 0.78 * (1 - duskFactor * 0.58) + 0.28 * duskFactor;
+
+  const cFog = fogNoon.clone();
+  if (season.snow) cFog.lerp(fogWinter, 0.65);
+  cFog.lerp(fogMorning, morningFactor * 0.65);
+  cFog.lerp(fogSunset, sunsetFactor * 0.9);
+  cFog.lerp(fogDusk, duskFactor);
+  fog.color.copy(cFog);
+  fog.density = season.fogDensity * (1 + morningFactor * 0.25 + duskFactor * 0.2);
+
+  renderer.toneMappingExposure = 0.96 - duskFactor * 0.22 + sunsetFactor * 0.08;
+
+  if (worldRefs.houseLampLight) {
+    const lampOn = THREE.MathUtils.smoothstep(h, 18.2, 19.6);
+    worldRefs.houseLampLight.intensity = lampOn * 2.8;
+    if (worldRefs.houseLampBulbMat) {
+      worldRefs.houseLampBulbMat.emissiveIntensity = 0.15 + lampOn * 2.2;
+    }
+  }
+
+  if (forcePMREM || Math.abs(elevationDeg - lastPmremElev) > 3.5 || Math.abs(azimuthDeg - lastPmremAzim) > 8.0) {
+    lastPmremElev = elevationDeg;
+    lastPmremAzim = azimuthDeg;
+    const newEnvRT = pmremGenerator.fromScene(pmremScene, 0.04);
+    scene.environment = newEnvRT.texture;
+    if (currentEnvRT) currentEnvRT.dispose();
+    currentEnvRT = newEnvRT;
+  }
+}
 
 /* ============================================================================
-   5. ЗАГРУЗЧИК АССЕТОВ (СТРОГО УКАЗАННЫЕ ПУТИ)
+   5. ЗАГРУЗЧИК ВСЕХ 12 МОДЕЛЕЙ И 5 ТЕКСТУР (СТРОГО ПО ПУТЯМ РЕПОЗИТОРИЯ)
    ============================================================================ */
 
 const gltfLoader = new GLTFLoader();
@@ -1013,22 +1137,26 @@ const ASSETS = {
 };
 
 const ASSET_LIST = [
-  // Текстуры
-  { type: 'tex', key: 'ground', path: 'textures/forrest_ground_01_diff_1k.jpg', repeat: 22 },
-  { type: 'tex', key: 'iron', path: 'textures/corrugated_iron_diff_1k.jpg', repeat: 3 },
+  // Текстуры (textures/)
+  { type: 'tex', key: 'ground',   path: 'textures/forrest_ground_01_diff_1k.jpg', repeat: 22 },
+  { type: 'tex', key: 'leaves',   path: 'textures/forest_leaves_02_diffuse_1k.jpg', repeat: 6 },
+  { type: 'tex', key: 'planks',   path: 'textures/wooden_planks_diff_1k.jpg', repeat: 2 },
+  { type: 'tex', key: 'iron',     path: 'textures/corrugated_iron_diff_1k.jpg', repeat: 3 },
   { type: 'tex', key: 'wornIron', path: 'textures/worn_corrugated_iron_diff_1k.jpg', repeat: 3 },
-  // Животные и техника
-  { type: 'glb', key: 'turkey', path: 'models/turkey.glb' },
-  { type: 'glb', key: 'rabbit', path: 'models/rabbit.glb' },
-  { type: 'glb', key: 'goat', path: 'models/goat.glb' },
-  { type: 'glb', key: 'laptop', path: 'models/laptop.glb' },
-  // Окружение и пропы
-  { type: 'glb', key: 'oldHouse', path: 'models/old_house.glb' },
-  { type: 'glb', key: 'barn', path: 'models/8223612f374f4b03ac3feffacba9e8e9.glb' },
-  { type: 'glb', key: 'pine', path: 'models/low_poly_pine_tree.glb' },
-  { type: 'glb', key: 'grass', path: 'models/realistic_lowpoly_grass.glb' },
-  { type: 'glb', key: 'crate', path: 'models/wooden_crate_-_low_poly_wooden_box.glb' },
-  { type: 'glb', key: 'barrel', path: 'models/low_poly_rusty_barrel.glb' }
+
+  // Модели (models/)
+  { type: 'glb', key: 'turkey',   path: 'models/turkey.glb' },
+  { type: 'glb', key: 'rabbit',   path: 'models/rabbit.glb' },
+  { type: 'glb', key: 'goat',     path: 'models/goat.glb' },
+  { type: 'glb', key: 'laptop',   path: 'models/laptop.glb' },
+  { type: 'glb', key: 'bed',      path: 'models/bed.glb' },
+  { type: 'glb', key: 'stove',    path: 'models/stove.glb' },
+  { type: 'glb', key: 'hayBales', path: 'models/hay_bales.glb' },
+  { type: 'glb', key: 'barrel',   path: 'models/barrel.glb' },
+  { type: 'glb', key: 'trough',   path: 'models/feeding_trough.glb' },
+  { type: 'glb', key: 'pine',     path: 'models/low_poly_pine_tree.glb' },
+  { type: 'glb', key: 'grass',    path: 'models/realistic_lowpoly_grass.glb' },
+  { type: 'glb', key: 'crate',    path: 'models/wooden_crate_-_low_poly_wooden_box.glb' }
 ];
 
 async function loadAllAssets() {
@@ -1059,7 +1187,7 @@ async function loadAllAssets() {
         },
         undefined,
         () => {
-          console.warn('Текстура не найдена, использован цвет-заменитель:', item.path);
+          console.warn('Текстура не найдена:', item.path);
           updateProgress('Пропуск текстуры: ' + item.key);
           resolve();
         }
@@ -1075,7 +1203,7 @@ async function loadAllAssets() {
         },
         undefined,
         () => {
-          console.warn('Модель не найдена, использован резерв:', item.path);
+          console.warn('Модель не найдена:', item.path);
           updateProgress('Резерв модели: ' + item.key);
           resolve();
         }
@@ -1089,19 +1217,17 @@ function prepareLoadedGLTF(key, gltf) {
   const toRemove = [];
 
   root.traverse(obj => {
-    // Для травы обязательно удаляем Plane001
     if (key === 'grass' && obj.name && obj.name.toLowerCase().includes('plane001')) {
       toRemove.push(obj);
       return;
     }
     if (obj.isMesh) {
       obj.castShadow = (key !== 'grass');
-      obj.receiveShadow = true;
+      obj.receiveShadow = (key !== 'grass');
       const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
       mats.forEach(m => {
         if (!m) return;
-        // Обязательные параметры для хвои и травы
-        if (key === 'pine' || key === 'grass') {
+        if (key === 'pine' || key === 'grass' || key === 'hayBales') {
           m.alphaTest = 0.5;
           m.transparent = false;
           m.side = THREE.DoubleSide;
@@ -1112,7 +1238,6 @@ function prepareLoadedGLTF(key, gltf) {
   });
   toRemove.forEach(n => { if (n.parent) n.parent.remove(n); });
 
-  // Считаем габариты для удобного масштабирования
   root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root);
   const size = new THREE.Vector3();
@@ -1127,15 +1252,31 @@ function prepareLoadedGLTF(key, gltf) {
   };
 }
 
+function cloneTexture(key, repX, repY) {
+  const base = ASSETS.textures[key];
+  if (!base) return null;
+  const t = base.clone();
+  t.repeat.set(repX, repY);
+  t.needsUpdate = true;
+  return t;
+}
+
 /* ============================================================================
-   6. КОЛЛИЗИИ И ИНТЕРАКТИВНЫЕ ОБЪЕКТЫ
+   6. КОЛЛИЗИИ (НАДЁЖНЫЕ AABB + КАЛИТКИ) И ИНТЕРАКТИВНЫЕ ОБЪЕКТЫ
    ============================================================================ */
 
-const colliders = [];     // { id, minX, maxX, minZ, maxZ, active: true }
-const interactables = []; // THREE.Mesh с userData.interact
+const colliders = [];
+const interactables = [];
 
 function addCollider(minX, maxX, minZ, maxZ, id = null) {
-  const c = { id, minX, maxX, minZ, maxZ, active: true };
+  const c = {
+    id,
+    minX: Math.min(minX, maxX),
+    maxX: Math.max(minX, maxX),
+    minZ: Math.min(minZ, maxZ),
+    maxZ: Math.max(minZ, maxZ),
+    active: true
+  };
   colliders.push(c);
   return c;
 }
@@ -1152,14 +1293,19 @@ function unregisterInteractable(mesh) {
 }
 
 /* ============================================================================
-   7. ПОСТРОЙКА МИРА 80×80 м (ДОМ, ПТИЧНИК, КРОЛЬЧАТНИК, ЗАГОН, INSTANCING)
+   7. ПОСТРОЙКА ФЕРМЫ 80×80 м (ДОСКИ, ПРОФНАСТИЛ, 3D-МОДЕЛИ, INSTANCING)
    ============================================================================ */
 
 const worldRefs = {
   groundMat: null,
+  beddingMat: null,
   snowPoints: null,
-  stoveFireMesh: null,
   stoveLight: null,
+  stoveGlowMesh: null,
+  smokePuffs: [],
+  smokeOrigin: new THREE.Vector3(-13.2, 4.35, -13.4),
+  houseLampLight: null,
+  houseLampBulbMat: null,
   incubatorEggsGroup: null,
   incubatorLampMat: null,
   brooderChicksGroup: null,
@@ -1173,50 +1319,66 @@ const worldRefs = {
   goatFeedMesh: null,
   goatWaterMesh: null,
   goatDoorPivot: null,
-  goatDoorCollider: null
+  goatDoorCollider: null,
+  gates: {}
 };
 
-// Общие переиспользуемые материалы для экономии памяти
 const MATS = {};
 
 function initSharedMaterials() {
-  MATS.woodDark = new THREE.MeshStandardMaterial({ color: 0x5c4028, roughness: 0.9 });
-  MATS.woodLight = new THREE.MeshStandardMaterial({ color: 0x9c764e, roughness: 0.85 });
-  MATS.woodPlank = new THREE.MeshStandardMaterial({ color: 0x825d3b, roughness: 0.88 });
-  MATS.woodInterior = new THREE.MeshStandardMaterial({ color: 0xb89365, roughness: 0.85 });
-  MATS.plaster = new THREE.MeshStandardMaterial({ color: 0xded9ce, roughness: 0.92 });
-  MATS.metalDark = new THREE.MeshStandardMaterial({ color: 0x383c40, roughness: 0.55, metalness: 0.5 });
-  MATS.glass = new THREE.MeshStandardMaterial({
-    color: 0xcce8f8, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.35
+  const planksWall = cloneTexture('planks', 2.5, 1.5);
+  const planksFloor = cloneTexture('planks', 4, 4);
+  const planksFence = cloneTexture('planks', 1.4, 0.35);
+  const planksDark = cloneTexture('planks', 1.5, 1.5);
+
+  MATS.planksWall = new THREE.MeshStandardMaterial({
+    color: 0xe6dac8, map: planksWall, roughness: 0.85, metalness: 0.04
   });
-  MATS.straw = new THREE.MeshStandardMaterial({ color: 0xd9b864, roughness: 0.95 });
-  MATS.grain = new THREE.MeshStandardMaterial({ color: 0xcfa246, roughness: 0.9 });
-  MATS.water = new THREE.MeshStandardMaterial({ color: 0x3b96c4, roughness: 0.2, metalness: 0.15 });
-  MATS.fabric = new THREE.MeshStandardMaterial({ color: 0x4b6e57, roughness: 0.95 });
-  MATS.pillow = new THREE.MeshStandardMaterial({ color: 0xebe6da, roughness: 0.9 });
-  MATS.egg = new THREE.MeshStandardMaterial({ color: 0xefe3c8, roughness: 0.5 });
+  MATS.planksInterior = new THREE.MeshStandardMaterial({
+    color: 0xf2e4cc, map: cloneTexture('planks', 2.5, 1.5), roughness: 0.82, metalness: 0.02
+  });
+  MATS.planksFloor = new THREE.MeshStandardMaterial({
+    color: 0xc9b08e, map: planksFloor, roughness: 0.82, metalness: 0.04
+  });
+  MATS.planksDark = new THREE.MeshStandardMaterial({
+    color: 0x876c52, map: planksDark, roughness: 0.88, metalness: 0.05
+  });
+  MATS.planksFence = new THREE.MeshStandardMaterial({
+    color: 0xcca982, map: planksFence, roughness: 0.88, metalness: 0.03
+  });
+  MATS.metalDark = new THREE.MeshStandardMaterial({
+    color: 0x2f3438, roughness: 0.45, metalness: 0.65
+  });
+  MATS.glass = new THREE.MeshStandardMaterial({
+    color: 0xd9eefc, roughness: 0.1, metalness: 0.15, transparent: true, opacity: 0.32
+  });
+  MATS.straw = new THREE.MeshStandardMaterial({ color: 0xd9b864, roughness: 0.94 });
+  MATS.grain = new THREE.MeshStandardMaterial({ color: 0xd4a442, roughness: 0.88 });
+  MATS.water = new THREE.MeshStandardMaterial({ color: 0x2e88ba, roughness: 0.12, metalness: 0.25 });
+  MATS.egg = new THREE.MeshStandardMaterial({ color: 0xf2e6cc, roughness: 0.48 });
+
   MATS.roofIron = new THREE.MeshStandardMaterial({
-    color: 0xc2c8cc,
-    map: ASSETS.textures.iron || null,
-    roughness: 0.65,
-    metalness: 0.35
+    color: 0xd5dce0,
+    map: cloneTexture('iron', 3.2, 2.2),
+    roughness: 0.46,
+    metalness: 0.52
   });
   MATS.roofWorn = new THREE.MeshStandardMaterial({
-    color: 0xb3aba2,
-    map: ASSETS.textures.wornIron || null,
-    roughness: 0.78,
-    metalness: 0.25
+    color: 0xc9c0b5,
+    map: cloneTexture('wornIron', 3.0, 2.0),
+    roughness: 0.62,
+    metalness: 0.38
   });
 }
 
 function buildWorld() {
   initSharedMaterials();
 
-  // 1. Земля 80x80 м
+  // 1. Земля 80x80 м (forrest_ground_01_diff_1k.jpg)
   worldRefs.groundMat = new THREE.MeshStandardMaterial({
-    color: 0xaab892,
+    color: 0xc2d1aa,
     map: ASSETS.textures.ground || null,
-    roughness: 0.95,
+    roughness: 0.94,
     metalness: 0.0
   });
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), worldRefs.groundMat);
@@ -1224,222 +1386,264 @@ function buildWorld() {
   ground.receiveShadow = true;
   scene.add(ground);
 
-  // Дорожки двора (тонкие утоптанные полосы)
-  const pathMat = new THREE.MeshStandardMaterial({ color: 0x7b674c, roughness: 0.96 });
-  const addPath = (x, z, w, l) => {
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, l), pathMat);
+  // Подстилка и тропинки (forest_leaves_02_diffuse_1k.jpg)
+  worldRefs.beddingMat = new THREE.MeshStandardMaterial({
+    color: 0xb8a384,
+    map: ASSETS.textures.leaves || null,
+    roughness: 0.96,
+    metalness: 0.0
+  });
+
+  const addLeavesPatch = (cx, cz, w, l, repX, repY) => {
+    const mat = worldRefs.beddingMat.clone();
+    mat.map = cloneTexture('leaves', repX, repY);
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, l), mat);
     p.rotation.x = -Math.PI / 2;
-    p.position.set(x, 0.015, z);
+    p.position.set(cx, 0.018, cz);
     p.receiveShadow = true;
     scene.add(p);
+    beddingMaterials.push(mat);
   };
-  addPath(0, 0, 4.5, 34);     // центральная аллея
-  addPath(-8, -9, 14, 3.2);   // к дому игрока
-  addPath(7, -8, 12, 3.2);    // к птичнику
-  addPath(-9, 11, 14, 3.0);   // к крольчатнику
-  addPath(8, 12, 12, 3.2);    // к козам
 
-  // 2. Входимый домик игрока (центр дома x: -16, z: -12, дверь выходит на восток к двору)
-  buildPlayerHouse(-16, -12);
+  addLeavesPatch(0, 1, 3.8, 34, 1.4, 12);
+  addLeavesPatch(-6.5, -11, 10, 2.8, 3.6, 1.1);
+  addLeavesPatch(2.2, -8.1, 4.4, 2.6, 1.8, 1.1);
+  addLeavesPatch(-4.0, 13.3, 8.2, 2.6, 3.2, 1.1);
+  addLeavesPatch(3.2, 11.7, 6.2, 2.6, 2.5, 1.1);
 
-  // 3. Птичник и выгул для индеек (x: 4..20, z: -16..-1)
+  addLeavesPatch(12, -8.5, 15.8, 14.8, 5, 5);
+  addLeavesPatch(-14, 14.5, 11.8, 9.8, 4, 3.5);
+  addLeavesPatch(14, 15, 15.8, 13.8, 5, 4.5);
+
+  buildPlayerHouse(-15, -11);
   buildTurkeyCoopAndYard();
-
-  // 4. Крольчатник с клетками под навесом (x: -20..-8, z: 8..19)
   buildRabbitry();
-
-  // 5. Загон и хлев для коз (x: 6..22, z: 8..22)
   buildGoatPen();
-
-  // 6. Фоновые постройки из репозитория (old_house.glb и амбар)
-  placeStaticGLB('oldHouse', -26, 26, 7.2, Math.PI * 0.25, true);
-  placeStaticGLB('barn', 26, -24, 6.2, -Math.PI * 0.35, true);
-
-  // 7. Хозяйственные пропы (ящики и бочки)
-  const cratePositions = [
-    [-9.5, -15.5, 0.9, 0.2], [-8.4, -15.4, 0.85, 0.8],
-    [3.0, -14.0, 0.9, 0.1],  [2.8, -13.0, 0.8, 0.5],
-    [-6.5, 10.5, 0.85, 0.4], [5.0, 9.5, 0.95, 1.1]
-  ];
-  cratePositions.forEach(([x, z, h, rot]) => placeStaticGLB('crate', x, z, h, rot, false));
-
-  const barrelPositions = [
-    [3.2, -4.5, 1.0, 0], [-10.2, -7.2, 1.0, 1.2],
-    [-6.8, 15.0, 1.0, 0.7], [5.2, 18.0, 1.0, 2.0]
-  ];
-  barrelPositions.forEach(([x, z, h, rot]) => placeStaticGLB('barrel', x, z, h, rot, false));
-
-  // 8. InstancedMesh: заборы, сосны, трава
-  buildInstancedFences();
+  buildHayShed(-1, 24);
+  placePropsAroundFarm();
+  buildInstancedFencesAndGates();
   buildInstancedPines();
   buildInstancedGrass();
-
-  // 9. Снег (лёгкие частицы для Зимы)
   buildSnowSystem();
+  buildChimneySmoke();
 }
 
-function placeStaticGLB(key, x, z, targetHeight, rotY = 0, withCollider = false) {
+const beddingMaterials = [];
+
+function placeModelFitted(key, opts) {
+  const {
+    x = 0, y = 0, z = 0,
+    targetHeight = null,
+    targetWidth = null,
+    rotY = 0,
+    alignLongAxis = null,
+    parent = scene,
+    colliderPad = null
+  } = opts;
+
   const gltf = ASSETS.models[key];
-  let obj;
-  let halfW = 1.2, halfD = 1.2;
+  if (!gltf) return null;
 
-  if (gltf) {
-    obj = gltf.scene.clone(true);
-    const ud = gltf.userData;
-    const scale = targetHeight / Math.max(0.01, ud.size.y);
-    obj.scale.setScalar(scale);
-    obj.position.set(
-      x - ud.centerX * scale,
-      -ud.minY * scale,
-      z - ud.centerZ * scale
-    );
-    obj.rotation.y = rotY;
-    halfW = Math.max(1.2, (ud.size.x * scale) * 0.45);
-    halfD = Math.max(1.2, (ud.size.z * scale) * 0.45);
-  } else {
-    // Резерв если модель не загрузилась
-    obj = new THREE.Mesh(
-      new THREE.BoxGeometry(targetHeight * 0.9, targetHeight, targetHeight * 0.9),
-      MATS.woodPlank
-    );
-    obj.position.set(x, targetHeight / 2, z);
-    obj.rotation.y = rotY;
-    obj.castShadow = true;
-    obj.receiveShadow = true;
-    halfW = targetHeight * 0.48;
-    halfD = targetHeight * 0.48;
+  const clone = gltf.scene.clone(true);
+  const ud = gltf.userData;
+
+  let extraRot = 0;
+  let horizX = ud.size.x;
+  let horizZ = ud.size.z;
+  if (alignLongAxis === 'x' && ud.size.z > ud.size.x) {
+    extraRot = Math.PI / 2;
+    horizX = ud.size.z;
+    horizZ = ud.size.x;
+  } else if (alignLongAxis === 'z' && ud.size.x > ud.size.z) {
+    extraRot = Math.PI / 2;
+    horizX = ud.size.z;
+    horizZ = ud.size.x;
   }
-  scene.add(obj);
-  if (withCollider) {
-    addCollider(x - halfW, x + halfW, z - halfD, z + halfD);
+
+  let scale = 1;
+  if (targetWidth) {
+    scale = targetWidth / Math.max(0.01, Math.max(horizX, horizZ));
+  } else if (targetHeight) {
+    scale = targetHeight / Math.max(0.01, ud.size.y);
   }
+
+  const holder = new THREE.Group();
+  holder.position.set(x, y, z);
+  holder.rotation.y = rotY;
+
+  clone.scale.setScalar(scale);
+  clone.rotation.y = extraRot;
+
+  clone.updateMatrixWorld(true);
+  const localBox = new THREE.Box3().setFromObject(clone);
+  const lCenter = new THREE.Vector3();
+  const lSize = new THREE.Vector3();
+  localBox.getCenter(lCenter);
+  localBox.getSize(lSize);
+  clone.position.set(-lCenter.x, -localBox.min.y, -lCenter.z);
+
+  holder.add(clone);
+  parent.add(holder);
+
+  if (colliderPad !== null && parent === scene) {
+    const hw = Math.max(0.35, lSize.x * 0.45) + colliderPad;
+    const hd = Math.max(0.35, lSize.z * 0.45) + colliderPad;
+    addCollider(x - hw, x + hw, z - hd, z + hd);
+  }
+
+  return { holder, size: lSize };
 }
 
-/* --- ДОМИК ИГРОКА (входимый: ноутбук, кровать, печь, инкубатор/брудер) --- */
+/* --- ДОМИК ИГРОКА --- */
 function buildPlayerHouse(cx, cz) {
-  const W = 8.4, D = 7.4, H = 3.2;
+  const W = 8.6, D = 7.6, H = 3.25;
   const g = new THREE.Group();
   g.position.set(cx, 0, cz);
   scene.add(g);
 
-  // Пол и потолок
-  const floor = new THREE.Mesh(new THREE.BoxGeometry(W, 0.2, D), MATS.woodPlank);
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(W, 0.2, D), MATS.planksFloor);
   floor.position.y = 0.1;
   floor.receiveShadow = true;
   g.add(floor);
 
-  const ceiling = new THREE.Mesh(new THREE.BoxGeometry(W + 0.2, 0.15, D + 0.2), MATS.woodDark);
+  const ceiling = new THREE.Mesh(new THREE.BoxGeometry(W + 0.2, 0.16, D + 0.2), MATS.planksDark);
   ceiling.position.y = H;
   g.add(ceiling);
 
-  // Двускатная крыша с текстурой профнастила
-  const roofL = new THREE.Mesh(new THREE.BoxGeometry(W + 1.0, 0.14, D * 0.62), MATS.roofIron);
-  roofL.position.set(0, H + 0.92, -D * 0.26);
+  const roofL = new THREE.Mesh(new THREE.BoxGeometry(W + 1.1, 0.14, D * 0.62), MATS.roofIron);
+  roofL.position.set(0, H + 0.94, -D * 0.26);
   roofL.rotation.x = -0.34;
   roofL.castShadow = true;
+  roofL.receiveShadow = true;
   g.add(roofL);
 
-  const roofR = new THREE.Mesh(new THREE.BoxGeometry(W + 1.0, 0.14, D * 0.62), MATS.roofIron);
-  roofR.position.set(0, H + 0.92, D * 0.26);
+  const roofR = new THREE.Mesh(new THREE.BoxGeometry(W + 1.1, 0.14, D * 0.62), MATS.roofIron);
+  roofR.position.set(0, H + 0.94, D * 0.26);
   roofR.rotation.x = 0.34;
   roofR.castShadow = true;
+  roofR.receiveShadow = true;
   g.add(roofR);
 
-  // Задняя стена (запад, x = -W/2)
-  const backWall = new THREE.Mesh(new THREE.BoxGeometry(0.28, H, D), MATS.woodInterior);
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(0.28, H, D), MATS.planksWall);
   backWall.position.set(-W / 2, H / 2, 0);
   backWall.castShadow = true; backWall.receiveShadow = true;
   g.add(backWall);
-  addCollider(cx - W / 2 - 0.2, cx - W / 2 + 0.25, cz - D / 2, cz + D / 2);
+  addCollider(cx - W / 2 - 0.25, cx - W / 2 + 0.28, cz - D / 2 - 0.2, cz + D / 2 + 0.2);
 
-  // Северная и южная стены с окнами
   [-1, 1].forEach(side => {
     const zPos = side * (D / 2);
-    const leftSeg = new THREE.Mesh(new THREE.BoxGeometry(2.6, H, 0.28), MATS.woodInterior);
-    leftSeg.position.set(-W / 2 + 1.3, H / 2, zPos);
+    const leftSeg = new THREE.Mesh(new THREE.BoxGeometry(2.7, H, 0.28), MATS.planksWall);
+    leftSeg.position.set(-W / 2 + 1.35, H / 2, zPos);
     leftSeg.castShadow = true; leftSeg.receiveShadow = true;
     g.add(leftSeg);
 
-    const rightSeg = new THREE.Mesh(new THREE.BoxGeometry(2.6, H, 0.28), MATS.woodInterior);
-    rightSeg.position.set(W / 2 - 1.3, H / 2, zPos);
+    const rightSeg = new THREE.Mesh(new THREE.BoxGeometry(2.7, H, 0.28), MATS.planksWall);
+    rightSeg.position.set(W / 2 - 1.35, H / 2, zPos);
     rightSeg.castShadow = true; rightSeg.receiveShadow = true;
     g.add(rightSeg);
 
-    const lowSeg = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.05, 0.28), MATS.woodInterior);
+    const lowSeg = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.05, 0.28), MATS.planksWall);
     lowSeg.position.set(0, 0.525, zPos);
+    lowSeg.castShadow = true;
     g.add(lowSeg);
 
-    const highSeg = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.85, 0.28), MATS.woodInterior);
-    highSeg.position.set(0, H - 0.425, zPos);
+    const highSeg = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.9, 0.28), MATS.planksWall);
+    highSeg.position.set(0, H - 0.45, zPos);
     g.add(highSeg);
 
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 1.3), MATS.glass);
+    const mullionV = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.3, 0.32), MATS.planksDark);
+    mullionV.position.set(0, 1.7, zPos);
+    const sill = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.08, 0.36), MATS.planksDark);
+    sill.position.set(0, 1.06, zPos);
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(3.12, 1.28), MATS.glass);
     glass.position.set(0, 1.7, zPos);
-    g.add(glass);
+    g.add(mullionV, sill, glass);
 
-    addCollider(cx - W / 2, cx + W / 2, cz + zPos - 0.2, cz + zPos + 0.2);
+    addCollider(cx - W / 2 - 0.2, cx + W / 2 + 0.2, cz + zPos - 0.25, cz + zPos + 0.25);
   });
 
-  // Восточная стена с широким дверным проёмом (ширина проёма 1.6м по центру)
-  const frontTop = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.85, 1.7), MATS.woodInterior);
-  frontTop.position.set(W / 2, H - 0.425, 0);
+  const frontTop = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.9, 1.9), MATS.planksWall);
+  frontTop.position.set(W / 2, H - 0.45, 0);
   g.add(frontTop);
 
-  const frontLeft = new THREE.Mesh(new THREE.BoxGeometry(0.28, H, (D - 1.7) / 2), MATS.woodInterior);
-  frontLeft.position.set(W / 2, H / 2, -(D + 1.7) / 4);
+  const sideLen = (D - 1.9) / 2;
+  const frontLeft = new THREE.Mesh(new THREE.BoxGeometry(0.28, H, sideLen), MATS.planksWall);
+  frontLeft.position.set(W / 2, H / 2, -(1.9 + sideLen) / 2);
   frontLeft.castShadow = true; frontLeft.receiveShadow = true;
   g.add(frontLeft);
-  addCollider(cx + W / 2 - 0.2, cx + W / 2 + 0.25, cz - D / 2, cz - 0.85);
+  addCollider(cx + W / 2 - 0.25, cx + W / 2 + 0.25, cz - D / 2 - 0.2, cz - 0.92);
 
-  const frontRight = new THREE.Mesh(new THREE.BoxGeometry(0.28, H, (D - 1.7) / 2), MATS.woodInterior);
-  frontRight.position.set(W / 2, H / 2, (D + 1.7) / 4);
+  const frontRight = new THREE.Mesh(new THREE.BoxGeometry(0.28, H, sideLen), MATS.planksWall);
+  frontRight.position.set(W / 2, H / 2, (1.9 + sideLen) / 2);
   frontRight.castShadow = true; frontRight.receiveShadow = true;
   g.add(frontRight);
-  addCollider(cx + W / 2 - 0.2, cx + W / 2 + 0.25, cz + 0.85, cz + D / 2);
+  addCollider(cx + W / 2 - 0.25, cx + W / 2 + 0.25, cz + 0.92, cz + D / 2 + 0.2);
 
-  // Крыльцо
-  const porch = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.16, 2.2), MATS.woodDark);
-  porch.position.set(W / 2 + 0.7, 0.08, 0);
+  const porch = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.16, 2.5), MATS.planksDark);
+  porch.position.set(W / 2 + 0.75, 0.08, 0);
   porch.receiveShadow = true;
   g.add(porch);
 
-  // --- СТОЛ С НОУТБУКОМ (laptop.glb) ---
+  const porchRoof = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.08, 2.8), MATS.roofWorn);
+  porchRoof.position.set(W / 2 + 0.85, 2.58, 0);
+  porchRoof.rotation.z = -0.22;
+  porchRoof.castShadow = true;
+  g.add(porchRoof);
+
+  [-1.1, 1.1].forEach(pz => {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.35, 0.12), MATS.planksDark);
+    post.position.set(W / 2 + 1.4, 1.25, pz);
+    post.castShadow = true;
+    g.add(post);
+  });
+
+  // Лампа под потолком
+  const lampCord = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.42, 6), MATS.metalDark);
+  lampCord.position.set(0, H - 0.22, 0);
+  const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.14, 12), MATS.metalDark);
+  lampShade.position.set(0, H - 0.45, 0);
+  worldRefs.houseLampBulbMat = new THREE.MeshStandardMaterial({
+    color: 0xffe4b0, emissive: 0xffb85c, emissiveIntensity: 0.2
+  });
+  const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), worldRefs.houseLampBulbMat);
+  lampBulb.position.set(0, H - 0.54, 0);
+  g.add(lampCord, lampShade, lampBulb);
+
+  const houseLight = new THREE.PointLight(0xffc978, 0, 8, 1.5);
+  houseLight.castShadow = false;
+  houseLight.position.set(0, H - 0.65, 0);
+  g.add(houseLight);
+  worldRefs.houseLampLight = houseLight;
+
+  // Стол + laptop.glb (увеличенный до нормального размера)
   const desk = new THREE.Group();
-  desk.position.set(-2.4, 0.2, -2.1);
+  desk.position.set(-2.45, 0.2, -2.25);
   g.add(desk);
 
-  const deskTop = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.08, 0.85), MATS.woodDark);
+  const deskTop = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.08, 0.88), MATS.planksDark);
   deskTop.position.y = 0.78;
   deskTop.castShadow = true;
+  deskTop.receiveShadow = true;
   desk.add(deskTop);
-  [[-0.65, -0.35], [0.65, -0.35], [-0.65, 0.35], [0.65, 0.35]].forEach(([lx, lz]) => {
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.78, 0.08), MATS.woodDark);
+  [[-0.68, -0.36], [0.68, -0.36], [-0.68, 0.36], [0.68, 0.36]].forEach(([lx, lz]) => {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.78, 0.08), MATS.planksDark);
     leg.position.set(lx, 0.39, lz);
+    leg.castShadow = true;
     desk.add(leg);
   });
 
-  if (ASSETS.models.laptop) {
-    const lap = ASSETS.models.laptop.scene.clone(true);
-    const ud = ASSETS.models.laptop.userData;
-    const sc = 0.42 / Math.max(0.01, Math.max(ud.size.x, ud.size.z));
-    lap.scale.setScalar(sc);
-    lap.position.set(-ud.centerX * sc, 0.82 - ud.minY * sc, -ud.centerZ * sc);
-    lap.rotation.y = Math.PI * 0.15;
-    desk.add(lap);
-  } else {
-    const base = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.02, 0.25), MATS.metalDark);
-    base.position.y = 0.83;
-    const scr = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.23, 0.02), new THREE.MeshStandardMaterial({ color: 0x3b8a6b, emissive: 0x1a4736 }));
-    scr.position.set(0, 0.95, -0.12);
-    scr.rotation.x = -0.2;
-    desk.add(base, scr);
-  }
+  placeModelFitted('laptop', {
+    x: 0, y: 0.82, z: 0.02,
+    targetWidth: 0.52,
+    rotY: Math.PI * 0.12,
+    parent: desk
+  });
 
   const laptopHit = new THREE.Mesh(
-    new THREE.BoxGeometry(1.1, 0.7, 0.75),
+    new THREE.BoxGeometry(1.15, 0.72, 0.8),
     new THREE.MeshBasicMaterial({ visible: false })
   );
-  laptopHit.position.set(0, 1.0, 0);
+  laptopHit.position.set(0, 1.05, 0);
   desk.add(laptopHit);
   registerInteractable(laptopHit, {
     id: 'laptop',
@@ -1448,89 +1652,110 @@ function buildPlayerHouse(cx, cz) {
     actionText: 'Открыть ноутбук',
     onInteract: () => openLaptop('herd')
   });
-  addCollider(cx - 3.2, cx - 1.6, cz - 2.6, cz - 1.6);
+  addCollider(cx - 3.3, cx - 1.6, cz - 2.75, cz - 1.75);
 
-  // --- КРОВАТЬ (перемотка дня и сезонов) ---
-  const bed = new THREE.Group();
-  bed.position.set(-2.5, 0.2, 2.0);
-  g.add(bed);
+  // Кровать (models/bed.glb)
+  const bedGroup = new THREE.Group();
+  bedGroup.position.set(-2.55, 0.2, 2.05);
+  g.add(bedGroup);
 
-  const bedFrame = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.32, 1.15), MATS.woodDark);
-  bedFrame.position.y = 0.22;
-  bed.add(bedFrame);
-  const mattress = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.18, 1.05), MATS.fabric);
-  mattress.position.y = 0.45;
-  bed.add(mattress);
-  const pillow = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.75), MATS.pillow);
-  pillow.position.set(-0.72, 0.58, 0);
-  bed.add(pillow);
+  placeModelFitted('bed', {
+    x: 0, y: 0, z: 0,
+    targetWidth: 2.18,
+    alignLongAxis: 'x',
+    rotY: 0,
+    parent: bedGroup
+  });
 
-  const bedHit = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.9, 1.2), new THREE.MeshBasicMaterial({ visible: false }));
-  bedHit.position.y = 0.45;
-  bed.add(bedHit);
+  const bedHit = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.95, 1.3), new THREE.MeshBasicMaterial({ visible: false }));
+  bedHit.position.y = 0.48;
+  bedGroup.add(bedHit);
   registerInteractable(bedHit, {
     id: 'bed',
     title: '🛏️ Кровать',
-    sub: () => `Завершить День ${state.day} и перейти к следующему дню`,
+    sub: () => `Завершить День ${state.day} и проснуться утром следующего дня`,
     actionText: 'Лечь спать',
     onInteract: () => advanceDay()
   });
-  addCollider(cx - 3.6, cx - 1.4, cz + 1.4, cz + 2.6);
+  addCollider(cx - 3.7, cx - 1.4, cz + 1.35, cz + 2.75);
 
-  // --- ДЕРЕВЕНСКАЯ ПЕЧЬ (обогрев в холодные сезоны) ---
-  const stove = new THREE.Group();
-  stove.position.set(1.6, 0.2, -2.45);
-  g.add(stove);
+  // Дровяная печь (models/stove.glb)
+  const stoveGroup = new THREE.Group();
+  stoveGroup.position.set(1.8, 0.2, -2.4);
+  g.add(stoveGroup);
 
-  const stoveBody = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.85, 1.15), MATS.plaster);
-  stoveBody.position.y = 0.925;
-  stoveBody.castShadow = true;
-  stove.add(stoveBody);
-  const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.2, 0.55), MATS.plaster);
-  chimney.position.set(0, 2.4, -0.15);
-  stove.add(chimney);
+  const stoveGltf = ASSETS.models.stove;
+  let stoveHeightTarget = 1.65;
+  let needExtraFlue = true;
+  if (stoveGltf) {
+    const u = stoveGltf.userData.size;
+    if (u.y / Math.max(0.01, Math.max(u.x, u.z)) > 1.75) {
+      stoveHeightTarget = 3.05;
+      needExtraFlue = false;
+    }
+  }
+  placeModelFitted('stove', {
+    x: 0, y: 0, z: 0,
+    targetHeight: stoveHeightTarget,
+    rotY: 0,
+    parent: stoveGroup
+  });
+  if (needExtraFlue) {
+    const flue = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 1.65, 10), MATS.metalDark);
+    flue.position.set(0, 2.3, -0.1);
+    stoveGroup.add(flue);
+  }
+  const roofChimney = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.15, 1.4, 10), MATS.metalDark);
+  roofChimney.position.set(1.8, H + 0.65, -2.4);
+  roofChimney.castShadow = true;
+  g.add(roofChimney);
+  worldRefs.smokeOrigin.set(cx + 1.8, H + 1.35, cz - 2.4);
 
-  const firebox = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.44, 0.08), MATS.metalDark);
-  firebox.position.set(0, 0.65, 0.58);
-  stove.add(firebox);
+  const stoveLight = new THREE.PointLight(0xff6f1f, state.house.stoveOn ? 3.2 : 0, 7.5, 1.6);
+  stoveLight.castShadow = false;
+  stoveLight.position.set(0, 0.72, 0.62);
+  stoveGroup.add(stoveLight);
+  worldRefs.stoveLight = stoveLight;
 
-  const fireMat = new THREE.MeshBasicMaterial({ color: 0xff6e1a });
-  const fireGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.3), fireMat);
-  fireGlow.position.set(0, 0.65, 0.63);
-  fireGlow.visible = state.house.stoveOn;
-  stove.add(fireGlow);
-  worldRefs.stoveFireMesh = fireGlow;
+  const glowMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(0.12, 8, 8),
+    new THREE.MeshBasicMaterial({ color: 0xff7b22 })
+  );
+  glowMesh.position.set(0, 0.62, 0.42);
+  glowMesh.visible = state.house.stoveOn;
+  stoveGroup.add(glowMesh);
+  worldRefs.stoveGlowMesh = glowMesh;
 
-  const stoveHit = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.9, 1.3), new THREE.MeshBasicMaterial({ visible: false }));
+  const stoveHit = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.95, 1.35), new THREE.MeshBasicMaterial({ visible: false }));
   stoveHit.position.y = 0.95;
-  stove.add(stoveHit);
+  stoveGroup.add(stoveHit);
   registerInteractable(stoveHit, {
     id: 'stove',
-    title: '🔥 Русская печь',
-    sub: () => state.house.stoveOn ? 'Топится (в доме тепло, инкубатор стабилен)' : 'Потушена (зимой обязательно растопите!)',
+    title: '🔥 Дровяная печь',
+    sub: () => state.house.stoveOn ? 'Топится (в доме тепло, идёт дым из трубы)' : 'Потушена (зимой обязательно растопите!)',
     actionText: () => state.house.stoveOn ? 'Потушить печь' : 'Растопить печь',
     onInteract: () => {
       state.house.stoveOn = !state.house.stoveOn;
-      worldRefs.stoveFireMesh.visible = state.house.stoveOn;
-      showToast(state.house.stoveOn ? '🔥 Печь растоплена! В доме стало тепло.' : 'Печь потушена.', state.house.stoveOn ? 'good' : '');
+      syncPenVisuals();
+      showToast(state.house.stoveOn ? '🔥 Печь растоплена! В доме тепло и уютно.' : 'Печь потушена.', state.house.stoveOn ? 'good' : '');
       saveState();
       updateHUD();
     }
   });
-  addCollider(cx + 0.9, cx + 2.3, cz - 3.1, cz - 1.8);
+  addCollider(cx + 1.05, cx + 2.55, cz - 3.1, cz - 1.7);
 
-  // --- ИНКУБАТОР И БРУДЕР (сборка примитивами: стекло, яйца, лампа обогрева) ---
+  // Инкубатор и брудер
   const inc = new THREE.Group();
-  inc.position.set(1.75, 0.2, 2.25);
+  inc.position.set(1.8, 0.2, 2.25);
   g.add(inc);
 
-  // Тумба-брудер снизу + инкубатор сверху
-  const cabinet = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.85, 0.85), MATS.woodLight);
+  const cabinet = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.85, 0.86), MATS.planksWall);
   cabinet.position.y = 0.425;
+  cabinet.castShadow = true;
+  cabinet.receiveShadow = true;
   inc.add(cabinet);
 
-  // Секция инкубатора (слева) со стеклянной крышкой
-  const incBase = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.14, 0.68), new THREE.MeshStandardMaterial({ color: 0xe6e9ec, roughness: 0.5 }));
+  const incBase = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.14, 0.68), new THREE.MeshStandardMaterial({ color: 0xe6e9ec, roughness: 0.45 }));
   incBase.position.set(-0.38, 0.92, 0);
   inc.add(incBase);
 
@@ -1542,8 +1767,7 @@ function buildPlayerHouse(cx, cz) {
   worldRefs.incubatorEggsGroup.position.set(-0.38, 1.02, 0);
   inc.add(worldRefs.incubatorEggsGroup);
 
-  // Секция брудера (справа) с тёплой ИК-лампой
-  const brWall = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.28, 0.68), MATS.woodPlank);
+  const brWall = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.28, 0.68), MATS.planksDark);
   brWall.position.set(0.38, 0.99, 0);
   inc.add(brWall);
   const brStraw = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.04, 0.62), MATS.straw);
@@ -1553,11 +1777,11 @@ function buildPlayerHouse(cx, cz) {
   const lampPost = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.65, 6), MATS.metalDark);
   lampPost.position.set(0.68, 1.4, -0.25);
   inc.add(lampPost);
-  const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.16, 8), MATS.metalDark);
-  lampShade.position.set(0.38, 1.56, 0);
-  inc.add(lampShade);
+  const lampShadeB = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.16, 8), MATS.metalDark);
+  lampShadeB.position.set(0.38, 1.56, 0);
+  inc.add(lampShadeB);
   worldRefs.incubatorLampMat = new THREE.MeshStandardMaterial({
-    color: 0xff8833, emissive: 0xff5500, emissiveIntensity: 1.2
+    color: 0xff8833, emissive: 0xff5500, emissiveIntensity: 1.5
   });
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), worldRefs.incubatorLampMat);
   bulb.position.set(0.38, 1.48, 0);
@@ -1567,7 +1791,7 @@ function buildPlayerHouse(cx, cz) {
   worldRefs.brooderChicksGroup.position.set(0.38, 1.18, 0);
   inc.add(worldRefs.brooderChicksGroup);
 
-  const incHit = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.5, 0.95), new THREE.MeshBasicMaterial({ visible: false }));
+  const incHit = new THREE.Mesh(new THREE.BoxGeometry(1.75, 1.55, 0.98), new THREE.MeshBasicMaterial({ visible: false }));
   incHit.position.y = 0.85;
   inc.add(incHit);
   registerInteractable(incHit, {
@@ -1577,59 +1801,56 @@ function buildPlayerHouse(cx, cz) {
     actionText: 'Открыть инкубатор',
     onInteract: () => openIncubatorModal()
   });
-  addCollider(cx + 0.9, cx + 2.6, cz + 1.75, cz + 2.75);
+  addCollider(cx + 0.95, cx + 2.65, cz + 1.75, cz + 2.75);
 }
 
 /* --- ПТИЧНИК И ВЫГУЛ ДЛЯ ИНДЕЕК --- */
 function buildTurkeyCoopAndYard() {
-  // Тёплый домик-птичник на северной стороне выгула (x: 8..16, z: -18..-13)
-  const cx = 12, cz = -16;
+  const cx = 12, cz = -16.1;
   const g = new THREE.Group();
   g.position.set(cx, 0, cz);
   scene.add(g);
 
-  const floor = new THREE.Mesh(new THREE.BoxGeometry(8, 0.14, 4.5), MATS.woodPlank);
-  floor.position.y = 0.07; floor.receiveShadow = true;
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.16, 4.6), MATS.planksFloor);
+  floor.position.y = 0.08; floor.receiveShadow = true;
   g.add(floor);
 
-  const backW = new THREE.Mesh(new THREE.BoxGeometry(8, 2.4, 0.22), MATS.woodPlank);
-  backW.position.set(0, 1.2, -2.25); backW.castShadow = true;
+  const backW = new THREE.Mesh(new THREE.BoxGeometry(8.2, 2.45, 0.24), MATS.planksWall);
+  backW.position.set(0, 1.225, -2.3); backW.castShadow = true; backW.receiveShadow = true;
   g.add(backW);
-  const leftW = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.4, 4.5), MATS.woodPlank);
-  leftW.position.set(-4, 1.2, 0); leftW.castShadow = true;
+  const leftW = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.45, 4.6), MATS.planksWall);
+  leftW.position.set(-4.1, 1.225, 0); leftW.castShadow = true; leftW.receiveShadow = true;
   g.add(leftW);
-  const rightW = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.4, 4.5), MATS.woodPlank);
-  rightW.position.set(4, 1.2, 0); rightW.castShadow = true;
+  const rightW = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.45, 4.6), MATS.planksWall);
+  rightW.position.set(4.1, 1.225, 0); rightW.castShadow = true; rightW.receiveShadow = true;
   g.add(rightW);
 
-  // Передняя стенка с проёмом для двери
-  const fL = new THREE.Mesh(new THREE.BoxGeometry(3.1, 2.4, 0.22), MATS.woodPlank);
-  fL.position.set(-2.45, 1.2, 2.25); g.add(fL);
-  const fR = new THREE.Mesh(new THREE.BoxGeometry(3.1, 2.4, 0.22), MATS.woodPlank);
-  fR.position.set(2.45, 1.2, 2.25); g.add(fR);
+  const fL = new THREE.Mesh(new THREE.BoxGeometry(3.15, 2.45, 0.24), MATS.planksWall);
+  fL.position.set(-2.525, 1.225, 2.3); fL.castShadow = true; g.add(fL);
+  const fR = new THREE.Mesh(new THREE.BoxGeometry(3.15, 2.45, 0.24), MATS.planksWall);
+  fR.position.set(2.525, 1.225, 2.3); fR.castShadow = true; g.add(fR);
+  const fTop = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.38, 0.24), MATS.planksWall);
+  fTop.position.set(0, 2.26, 2.3); g.add(fTop);
 
-  // Крыша из старого профнастила
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(8.8, 0.14, 5.4), MATS.roofWorn);
-  roof.position.set(0, 2.55, 0); roof.rotation.x = 0.14; roof.castShadow = true;
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(9.0, 0.14, 5.6), MATS.roofWorn);
+  roof.position.set(0, 2.62, 0); roof.rotation.x = 0.14; roof.castShadow = true; roof.receiveShadow = true;
   g.add(roof);
 
-  // Коллизии стен птичника
-  addCollider(cx - 4.1, cx + 4.1, cz - 2.4, cz - 2.0);
-  addCollider(cx - 4.2, cx - 3.8, cz - 2.3, cz + 2.3);
-  addCollider(cx + 3.8, cx + 4.2, cz - 2.3, cz + 2.3);
-  addCollider(cx - 4.1, cx - 0.9, cz + 2.1, cz + 2.4);
-  addCollider(cx + 0.9, cx + 4.1, cz + 2.1, cz + 2.4);
+  addCollider(cx - 4.3, cx + 4.3, cz - 2.55, cz - 2.05);
+  addCollider(cx - 4.35, cx - 3.85, cz - 2.5, cz + 2.5);
+  addCollider(cx + 3.85, cx + 4.35, cz - 2.5, cz + 2.5);
+  addCollider(cx - 4.3, cx - 0.92, cz + 2.05, cz + 2.55);
+  addCollider(cx + 0.92, cx + 4.3, cz + 2.05, cz + 2.55);
 
-  // Интерактивная дверь птичника (важно закрывать зимой!)
   const doorPivot = new THREE.Group();
-  doorPivot.position.set(cx - 0.9, 0, cz + 2.25);
+  doorPivot.position.set(cx - 0.92, 0, cz + 2.3);
   scene.add(doorPivot);
-  const doorMesh = new THREE.Mesh(new THREE.BoxGeometry(1.75, 2.1, 0.1), MATS.woodDark);
-  doorMesh.position.set(0.875, 1.1, 0);
+  const doorMesh = new THREE.Mesh(new THREE.BoxGeometry(1.84, 2.1, 0.12), MATS.planksDark);
+  doorMesh.position.set(0.92, 1.1, 0);
   doorMesh.castShadow = true;
   doorPivot.add(doorMesh);
   worldRefs.turkeyDoorPivot = doorPivot;
-  worldRefs.turkeyDoorCollider = addCollider(cx - 0.9, cx + 0.9, cz + 2.1, cz + 2.4, 'turkeyDoor');
+  worldRefs.turkeyDoorCollider = addCollider(cx - 0.95, cx + 0.95, cz + 2.05, cz + 2.55, 'turkeyDoor');
 
   registerInteractable(doorMesh, {
     id: 'turkey_door',
@@ -1644,24 +1865,23 @@ function buildTurkeyCoopAndYard() {
     }
   });
 
-  // Гнёзда для яиц внутри/у входа в птичник
   const nestGroup = new THREE.Group();
-  nestGroup.position.set(cx - 2.3, 0.14, cz - 0.6);
+  nestGroup.position.set(cx - 2.3, 0.16, cz - 0.65);
   scene.add(nestGroup);
   for (let i = 0; i < 3; i++) {
-    const box = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.35, 0.7), MATS.woodLight);
-    box.position.set(i * 0.85, 0.175, 0);
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.36, 0.72), MATS.planksWall);
+    box.position.set(i * 0.85, 0.18, 0);
     nestGroup.add(box);
     const hay = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.12, 0.62), MATS.straw);
-    hay.position.set(i * 0.85, 0.32, 0);
+    hay.position.set(i * 0.85, 0.33, 0);
     nestGroup.add(hay);
   }
   worldRefs.turkeyNestEggsGroup = new THREE.Group();
-  worldRefs.turkeyNestEggsGroup.position.set(cx - 2.3, 0.56, cz - 0.6);
+  worldRefs.turkeyNestEggsGroup.position.set(cx - 2.3, 0.58, cz - 0.65);
   scene.add(worldRefs.turkeyNestEggsGroup);
 
-  const nestHit = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.9, 1.0), new THREE.MeshBasicMaterial({ visible: false }));
-  nestHit.position.set(cx - 1.45, 0.5, cz - 0.6);
+  const nestHit = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.9, 1.05), new THREE.MeshBasicMaterial({ visible: false }));
+  nestHit.position.set(cx - 1.45, 0.52, cz - 0.65);
   scene.add(nestHit);
   registerInteractable(nestHit, {
     id: 'turkey_nests',
@@ -1674,19 +1894,17 @@ function buildTurkeyCoopAndYard() {
     onInteract: () => collectTurkeyEggs()
   });
 
-  // Кормушка в выгуле (x: 7.5, z: -7)
-  const feeder = buildTrough(7.5, -7.0, 2.2, MATS.grain);
+  const feeder = buildTrough3D(7.4, -5.2, 2.0, MATS.grain, 0);
   worldRefs.turkeyFeedMesh = feeder.fillMesh;
   registerInteractable(feeder.hitMesh, {
     id: 'turkey_feeder',
     title: '🌾 Кормушка (Индейки)',
-    sub: () => `Корм: ${Math.round(state.pens.turkey.feed)}% ${state.pens.turkey.vitaminsActive ? '• +Витамины' : ''} • На складе: ${state.inventory.grain.toFixed(1)} кг`,
+    sub: () => `Корм: ${Math.round(state.pens.turkey.feed)}% ${state.pens.turkey.vitaminsActive ? '• +Витамины' : ''} • Склад: ${state.inventory.grain.toFixed(1)} кг`,
     actionText: 'Насыпать корм',
     onInteract: () => refillFeeder('turkey')
   });
 
-  // Поилка в выгуле (x: 7.5, z: -4.2)
-  const drinker = buildTrough(7.5, -4.2, 1.8, MATS.water);
+  const drinker = buildTrough3D(7.4, -2.8, 1.65, MATS.water, 0);
   worldRefs.turkeyWaterMesh = drinker.fillMesh;
   registerInteractable(drinker.hitMesh, {
     id: 'turkey_drinker',
@@ -1696,45 +1914,41 @@ function buildTurkeyCoopAndYard() {
     onInteract: () => refillWater('turkey')
   });
 
-  // Метла / точка уборки у входа в выгул
-  buildCleanPost(4.6, -2.5, 'turkey', 'Птичник');
+  buildCleanPost(5.1, -6.2, 'turkey', 'Птичник');
 }
 
-/* --- КРОЛЬЧАТНИК (КЛЕТКИ ПОД НАВЕСОМ + ВЫГУЛ) --- */
+/* --- КРОЛЬЧАТНИК --- */
 function buildRabbitry() {
   const g = new THREE.Group();
-  g.position.set(-14, 0, 10.5);
+  g.position.set(-14, 0, 10.2);
   scene.add(g);
 
-  // Столбы навеса и крыша
-  [[-5.2, -2], [5.2, -2], [-5.2, 2], [5.2, 2]].forEach(([px, pz]) => {
-    const p = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.6, 0.18), MATS.woodDark);
-    p.position.set(px, 1.3, pz); p.castShadow = true;
+  [[-5.6, -1.6], [5.6, -1.6], [-5.6, 1.8], [5.6, 1.8]].forEach(([px, pz]) => {
+    const p = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.65, 0.18), MATS.planksDark);
+    p.position.set(px, 1.325, pz); p.castShadow = true;
     g.add(p);
   });
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(11.4, 0.12, 4.8), MATS.roofIron);
-  roof.position.set(0, 2.65, 0); roof.rotation.x = 0.12; roof.castShadow = true;
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(12.2, 0.12, 4.4), MATS.roofIron);
+  roof.position.set(0, 2.7, 0.1); roof.rotation.x = 0.12; roof.castShadow = true; roof.receiveShadow = true;
   g.add(roof);
 
-  // Ряд приподнятых клеток (маточники)
   for (let i = -2; i <= 2; i++) {
-    const hutch = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.85, 1.15), MATS.woodLight);
-    hutch.position.set(i * 1.95, 1.25, -1.0);
-    hutch.castShadow = true;
+    const hutch = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.88, 1.15), MATS.planksWall);
+    hutch.position.set(i * 2.0, 1.26, -0.75);
+    hutch.castShadow = true; hutch.receiveShadow = true;
     g.add(hutch);
-    const doorGrid = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.65, 0.04), MATS.metalDark);
-    doorGrid.position.set(i * 1.95, 1.25, -0.41);
+    const doorGrid = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.66, 0.05), MATS.metalDark);
+    doorGrid.position.set(i * 2.0, 1.26, -0.16);
     g.add(doorGrid);
-    const leg1 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.85, 0.1), MATS.woodDark);
-    leg1.position.set(i * 1.95 - 0.75, 0.425, -1.0);
-    const leg2 = leg1.clone();
-    leg2.position.x = i * 1.95 + 0.75;
-    g.add(leg1, leg2);
+    [-0.78, 0.78].forEach(lx => {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.86, 0.11), MATS.planksDark);
+      leg.position.set(i * 2.0 + lx, 0.43, -0.75);
+      g.add(leg);
+    });
   }
-  addCollider(-19.5, -8.5, 8.8, 10.2);
+  addCollider(-19.8, -8.2, 8.5, 10.6);
 
-  // Кормушка и поилка для кроликов
-  const feeder = buildTrough(-10.5, 13.0, 1.6, MATS.grain);
+  const feeder = buildTrough3D(-11.4, 16.0, 1.55, MATS.grain, Math.PI / 2);
   worldRefs.rabbitFeedMesh = feeder.fillMesh;
   registerInteractable(feeder.hitMesh, {
     id: 'rabbit_feeder',
@@ -1744,7 +1958,7 @@ function buildRabbitry() {
     onInteract: () => refillFeeder('rabbit')
   });
 
-  const drinker = buildTrough(-10.5, 15.5, 1.4, MATS.water);
+  const drinker = buildTrough3D(-14.6, 16.0, 1.35, MATS.water, Math.PI / 2);
   worldRefs.rabbitWaterMesh = drinker.fillMesh;
   registerInteractable(drinker.hitMesh, {
     id: 'rabbit_drinker',
@@ -1754,52 +1968,56 @@ function buildRabbitry() {
     onInteract: () => refillWater('rabbit')
   });
 
-  buildCleanPost(-8.2, 11.2, 'rabbit', 'Крольчатник');
+  buildCleanPost(-9.2, 11.4, 'rabbit', 'Крольчатник');
 }
 
 /* --- ЗАГОН И ХЛЕВ ДЛЯ КОЗ --- */
 function buildGoatPen() {
-  const cx = 14, cz = 22.5;
+  const cx = 14, cz = 22.8;
   const g = new THREE.Group();
   g.position.set(cx, 0, cz);
   scene.add(g);
 
-  // Хлев на южной стороне загона
-  const backW = new THREE.Mesh(new THREE.BoxGeometry(9.0, 2.7, 0.24), MATS.woodPlank);
-  backW.position.set(0, 1.35, 2.4); backW.castShadow = true;
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.16, 4.8), MATS.planksFloor);
+  floor.position.y = 0.08; floor.receiveShadow = true;
+  g.add(floor);
+
+  const backW = new THREE.Mesh(new THREE.BoxGeometry(9.2, 2.75, 0.24), MATS.planksWall);
+  backW.position.set(0, 1.375, 2.4); backW.castShadow = true; backW.receiveShadow = true;
   g.add(backW);
-  const leftW = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.7, 4.8), MATS.woodPlank);
-  leftW.position.set(-4.5, 1.35, 0); leftW.castShadow = true;
+  const leftW = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.75, 4.8), MATS.planksWall);
+  leftW.position.set(-4.6, 1.375, 0); leftW.castShadow = true; leftW.receiveShadow = true;
   g.add(leftW);
-  const rightW = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.7, 4.8), MATS.woodPlank);
-  rightW.position.set(4.5, 1.35, 0); rightW.castShadow = true;
+  const rightW = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.75, 4.8), MATS.planksWall);
+  rightW.position.set(4.6, 1.375, 0); rightW.castShadow = true; rightW.receiveShadow = true;
   g.add(rightW);
 
-  const fL = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.7, 0.24), MATS.woodPlank);
-  fL.position.set(-2.8, 1.35, -2.4); g.add(fL);
-  const fR = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.7, 0.24), MATS.woodPlank);
-  fR.position.set(2.8, 1.35, -2.4); g.add(fR);
+  const fL = new THREE.Mesh(new THREE.BoxGeometry(3.45, 2.75, 0.24), MATS.planksWall);
+  fL.position.set(-2.875, 1.375, -2.4); fL.castShadow = true; g.add(fL);
+  const fR = new THREE.Mesh(new THREE.BoxGeometry(3.45, 2.75, 0.24), MATS.planksWall);
+  fR.position.set(2.875, 1.375, -2.4); fR.castShadow = true; g.add(fR);
+  const fTop = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.42, 0.24), MATS.planksWall);
+  fTop.position.set(0, 2.54, -2.4); g.add(fTop);
 
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(9.8, 0.16, 5.8), MATS.roofIron);
-  roof.position.set(0, 2.85, 0); roof.rotation.x = -0.14; roof.castShadow = true;
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(10.0, 0.16, 5.8), MATS.roofWorn);
+  roof.position.set(0, 2.9, 0); roof.rotation.x = -0.14; roof.castShadow = true; roof.receiveShadow = true;
   g.add(roof);
 
-  addCollider(cx - 4.6, cx + 4.6, cz + 2.2, cz + 2.6);
-  addCollider(cx - 4.7, cx - 4.3, cz - 2.5, cz + 2.5);
-  addCollider(cx + 4.3, cx + 4.7, cz - 2.5, cz + 2.5);
-  addCollider(cx - 4.6, cx - 1.1, cz - 2.6, cz - 2.2);
-  addCollider(cx + 1.1, cx + 4.6, cz - 2.6, cz - 2.2);
+  addCollider(cx - 4.8, cx + 4.8, cz + 2.15, cz + 2.65);
+  addCollider(cx - 4.85, cx - 4.35, cz - 2.6, cz + 2.6);
+  addCollider(cx + 4.35, cx + 4.85, cz - 2.6, cz + 2.6);
+  addCollider(cx - 4.8, cx - 1.12, cz - 2.65, cz - 2.15);
+  addCollider(cx + 1.12, cx + 4.8, cz - 2.65, cz - 2.15);
 
-  // Дверь хлева (закрывать зимой для Нубийских и Зааненских коз)
   const doorPivot = new THREE.Group();
-  doorPivot.position.set(cx - 1.1, 0, cz - 2.4);
+  doorPivot.position.set(cx - 1.12, 0, cz - 2.4);
   scene.add(doorPivot);
-  const doorMesh = new THREE.Mesh(new THREE.BoxGeometry(2.1, 2.3, 0.12), MATS.woodDark);
-  doorMesh.position.set(1.05, 1.15, 0);
+  const doorMesh = new THREE.Mesh(new THREE.BoxGeometry(2.24, 2.3, 0.12), MATS.planksDark);
+  doorMesh.position.set(1.12, 1.15, 0);
   doorMesh.castShadow = true;
   doorPivot.add(doorMesh);
   worldRefs.goatDoorPivot = doorPivot;
-  worldRefs.goatDoorCollider = addCollider(cx - 1.1, cx + 1.1, cz - 2.55, cz - 2.25, 'goatDoor');
+  worldRefs.goatDoorCollider = addCollider(cx - 1.15, cx + 1.15, cz - 2.65, cz - 2.15, 'goatDoor');
 
   registerInteractable(doorMesh, {
     id: 'goat_door',
@@ -1814,8 +2032,7 @@ function buildGoatPen() {
     }
   });
 
-  // Кормушка с сеном и поилка
-  const feeder = buildTrough(9.5, 11.5, 2.4, MATS.straw);
+  const feeder = buildTrough3D(9.8, 14.8, 2.25, MATS.straw, 0);
   worldRefs.goatFeedMesh = feeder.fillMesh;
   registerInteractable(feeder.hitMesh, {
     id: 'goat_feeder',
@@ -1825,7 +2042,7 @@ function buildGoatPen() {
     onInteract: () => refillFeeder('goat')
   });
 
-  const drinker = buildTrough(9.5, 14.8, 2.0, MATS.water);
+  const drinker = buildTrough3D(9.8, 17.8, 1.85, MATS.water, 0);
   worldRefs.goatWaterMesh = drinker.fillMesh;
   registerInteractable(drinker.hitMesh, {
     id: 'goat_drinker',
@@ -1835,27 +2052,76 @@ function buildGoatPen() {
     onInteract: () => refillWater('goat')
   });
 
-  buildCleanPost(6.2, 9.2, 'goat', 'Загон коз');
+  buildCleanPost(7.1, 9.6, 'goat', 'Загон коз');
 }
 
-function buildTrough(x, z, length, fillMat) {
+/* --- НАВЕС ДЛЯ СЕНА --- */
+function buildHayShed(cx, cz) {
   const g = new THREE.Group();
-  g.position.set(x, 0, z);
+  g.position.set(cx, 0, cz);
   scene.add(g);
 
-  const outer = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.36, length), MATS.woodDark);
-  outer.position.y = 0.24; outer.castShadow = true; outer.receiveShadow = true;
-  g.add(outer);
+  [[-3.2, -2.0], [3.2, -2.0], [-3.2, 2.0], [3.2, 2.0]].forEach(([px, pz]) => {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.0, 0.2), MATS.planksDark);
+    post.position.set(px, 1.5, pz);
+    post.castShadow = true;
+    g.add(post);
+    addCollider(cx + px - 0.2, cx + px + 0.2, cz + pz - 0.2, cz + pz + 0.2);
+  });
 
-  const fill = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.24, length - 0.14), fillMat);
-  fill.position.y = 0.36;
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.14, 4.9), MATS.roofWorn);
+  roof.position.set(0, 3.05, 0);
+  roof.rotation.x = 0.1;
+  roof.castShadow = true;
+  roof.receiveShadow = true;
+  g.add(roof);
+
+  placeModelFitted('hayBales', { x: cx - 1.4, z: cz - 0.2, targetWidth: 2.3, rotY: 0.2, colliderPad: 0.05 });
+  placeModelFitted('hayBales', { x: cx + 1.4, z: cz + 0.1, targetWidth: 2.3, rotY: 1.4, colliderPad: 0.05 });
+}
+
+/* --- КОРМУШКА (models/feeding_trough.glb) --- */
+function buildTrough3D(x, z, length, fillMat, rotY = 0) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  g.rotation.y = rotY;
+  scene.add(g);
+
+  let fillW = 0.42, fillL = length * 0.82, fillBaseY = 0.26, fillMaxH = 0.22;
+
+  const placed = placeModelFitted('trough', {
+    x: 0, y: 0, z: 0,
+    targetWidth: length,
+    alignLongAxis: 'z',
+    parent: g
+  });
+
+  if (placed) {
+    fillW = Math.max(0.28, placed.size.x * 0.62);
+    fillL = Math.max(0.6, placed.size.z * 0.82);
+    fillBaseY = placed.size.y * 0.46;
+    fillMaxH = placed.size.y * 0.34;
+  } else {
+    const outer = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.38, length), MATS.planksDark);
+    outer.position.y = 0.22; outer.castShadow = true; outer.receiveShadow = true;
+    g.add(outer);
+  }
+
+  const fill = new THREE.Mesh(new THREE.BoxGeometry(fillW, fillMaxH, fillL), fillMat);
+  fill.position.y = fillBaseY + fillMaxH * 0.4;
+  fill.userData.baseY = fillBaseY;
+  fill.userData.maxH = fillMaxH;
   g.add(fill);
 
-  const hit = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.9, length + 0.2), new THREE.MeshBasicMaterial({ visible: false }));
-  hit.position.y = 0.45;
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.0, length + 0.25), new THREE.MeshBasicMaterial({ visible: false }));
+  hit.position.y = 0.5;
   g.add(hit);
 
-  addCollider(x - 0.4, x + 0.4, z - length / 2, z + length / 2);
+  const isRotated = Math.abs(Math.sin(rotY)) > 0.7;
+  const hx = isRotated ? length * 0.5 : 0.48;
+  const hz = isRotated ? 0.48 : length * 0.5;
+  addCollider(x - hx, x + hx, z - hz, z + hz);
+
   return { group: g, fillMesh: fill, hitMesh: hit };
 }
 
@@ -1863,14 +2129,14 @@ function buildCleanPost(x, z, species, title) {
   const g = new THREE.Group();
   g.position.set(x, 0, z);
   scene.add(g);
-  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.35, 6), MATS.woodLight);
-  handle.position.y = 0.7; handle.rotation.z = 0.18;
-  const brush = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.12, 0.12), MATS.straw);
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.38, 6), MATS.planksWall);
+  handle.position.y = 0.72; handle.rotation.z = 0.18; handle.castShadow = true;
+  const brush = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.12, 0.12), MATS.straw);
   brush.position.set(-0.12, 0.08, 0);
   g.add(handle, brush);
 
-  const hit = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.4, 0.85), new THREE.MeshBasicMaterial({ visible: false }));
-  hit.position.y = 0.7;
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.45, 0.9), new THREE.MeshBasicMaterial({ visible: false }));
+  hit.position.y = 0.72;
   g.add(hit);
 
   registerInteractable(hit, {
@@ -1891,12 +2157,45 @@ function buildCleanPost(x, z, species, title) {
   });
 }
 
-/* --- INSTANCED ЗАБОРЫ (1 draw call на столбы + 1 на перекладины) --- */
-function buildInstancedFences() {
-  const segments = []; // { x1, z1, x2, z2, collider: bool }
+/* --- РАССТАНОВКА ПРОПОВ (hay_bales.glb, barrel.glb, wooden_crate) --- */
+function placePropsAroundFarm() {
+  [
+    [19.2, 10.6, 2.0, 0.4],
+    [19.5, 17.5, 2.1, 1.9],
+    [-6.2, 9.6, 1.8, 0.3],
+    [-18.2, 12.2, 1.65, 1.1]
+  ].forEach(([x, z, w, rot]) => {
+    placeModelFitted('hayBales', { x, z, targetWidth: w, rotY: rot, colliderPad: 0.02 });
+  });
 
-  // Периметр фермы 76x76
-  const P = 38;
+  [
+    [-9.6, -8.3, 0.96, 0.2],
+    [-9.6, -13.6, 0.96, 1.4],
+    [2.8, -5.8, 0.98, 0.8],
+    [2.8, -10.5, 0.95, 2.1],
+    [-6.8, 15.6, 0.95, 0.4],
+    [4.8, 14.5, 0.98, 1.6]
+  ].forEach(([x, z, h, rot]) => {
+    placeModelFitted('barrel', { x, z, targetHeight: h, rotY: rot, colliderPad: 0.05 });
+  });
+
+  [
+    [-10.1, -15.4, 0.85, 0.2],
+    [-9.0, -15.3, 0.78, 0.9],
+    [2.9, -13.5, 0.88, 0.15],
+    [2.9, -12.4, 0.76, 0.6],
+    [-6.6, 10.8, 0.82, 0.35],
+    [4.7, 9.2, 0.9, 1.05]
+  ].forEach(([x, z, h, rot]) => {
+    placeModelFitted('crate', { x, z, targetHeight: h, rotY: rot, colliderPad: 0.04 });
+  });
+}
+
+/* --- INSTANCED ЗАБОРЫ + ИНТЕРАКТИВНЫЕ КАЛИТКИ --- */
+function buildInstancedFencesAndGates() {
+  const segments = [];
+
+  const P = 37.5;
   segments.push(
     { x1: -P, z1: -P, x2: P, z2: -P, collider: false },
     { x1: P, z1: -P, x2: P, z2: P, collider: false },
@@ -1904,32 +2203,32 @@ function buildInstancedFences() {
     { x1: -P, z1: P, x2: -P, z2: -P, collider: false }
   );
 
-  // Выгул индеек (x: 4..20, z: -16..-1) с входом с западной стороны (z: -9..-6.5 открыто)
+  // Выгул индеек
   segments.push(
-    { x1: 4, z1: -16, x2: 4, z2: -9.5, collider: true },
-    { x1: 4, z1: -6.2, x2: 4, z2: -1, collider: true },
+    { x1: 4, z1: -16, x2: 4, z2: -9.2, collider: true },
+    { x1: 4, z1: -7.0, x2: 4, z2: -1, collider: true },
     { x1: 4, z1: -1, x2: 20, z2: -1, collider: true },
     { x1: 20, z1: -1, x2: 20, z2: -16, collider: true },
-    { x1: 4, z1: -16, x2: 8, z2: -16, collider: true },
-    { x1: 16, z1: -16, x2: 20, z2: -16, collider: true }
+    { x1: 4, z1: -16, x2: 7.9, z2: -16, collider: true },
+    { x1: 16.1, z1: -16, x2: 20, z2: -16, collider: true }
   );
 
-  // Выгул кроликов (x: -20..-8, z: 10..19) с проходом с восточной стороны (z: 11.5..14.5 открыто)
+  // Выгул кроликов
   segments.push(
-    { x1: -20, z1: 10, x2: -20, z2: 19, collider: true },
-    { x1: -20, z1: 19, x2: -8, z2: 19, collider: true },
-    { x1: -8, z1: 19, x2: -8, z2: 14.5, collider: true },
-    { x1: -8, z1: 11.5, x2: -8, z2: 10, collider: true }
+    { x1: -20, z1: 9.5, x2: -20, z2: 19.5, collider: true },
+    { x1: -20, z1: 19.5, x2: -8, z2: 19.5, collider: true },
+    { x1: -8, z1: 19.5, x2: -8, z2: 14.4, collider: true },
+    { x1: -8, z1: 12.2, x2: -8, z2: 9.5, collider: true }
   );
 
-  // Загон коз (x: 6..22, z: 8..22) с входом с западной стороны (z: 10..13 открыто)
+  // Загон коз
   segments.push(
     { x1: 6, z1: 8, x2: 22, z2: 8, collider: true },
     { x1: 22, z1: 8, x2: 22, z2: 22, collider: true },
-    { x1: 6, z1: 8, x2: 6, z2: 10.2, collider: true },
-    { x1: 6, z1: 13.2, x2: 6, z2: 22, collider: true },
-    { x1: 6, z1: 22, x2: 9.5, z2: 22, collider: true },
-    { x1: 18.5, z1: 22, x2: 22, z2: 22, collider: true }
+    { x1: 6, z1: 8, x2: 6, z2: 10.6, collider: true },
+    { x1: 6, z1: 12.8, x2: 6, z2: 22, collider: true },
+    { x1: 6, z1: 22, x2: 9.4, z2: 22, collider: true },
+    { x1: 18.6, z1: 22, x2: 22, z2: 22, collider: true }
   );
 
   const postTransforms = [];
@@ -1945,16 +2244,16 @@ function buildInstancedFences() {
 
     if (seg.collider) {
       addCollider(
-        Math.min(seg.x1, seg.x2) - 0.18,
-        Math.max(seg.x1, seg.x2) + 0.18,
-        Math.min(seg.z1, seg.z2) - 0.18,
-        Math.max(seg.z1, seg.z2) + 0.18
+        Math.min(seg.x1, seg.x2) - 0.32,
+        Math.max(seg.x1, seg.x2) + 0.32,
+        Math.min(seg.z1, seg.z2) - 0.32,
+        Math.max(seg.z1, seg.z2) + 0.32
       );
     }
 
     for (let i = 0; i <= steps; i++) {
       const t = i / steps;
-      dummy.position.set(seg.x1 + dx * t, 0.65, seg.z1 + dz * t);
+      dummy.position.set(seg.x1 + dx * t, 0.7, seg.z1 + dz * t);
       dummy.rotation.set(0, angle, 0);
       dummy.scale.set(1, 1, 1);
       dummy.updateMatrix();
@@ -1963,7 +2262,7 @@ function buildInstancedFences() {
       if (i < steps) {
         const tMid = (i + 0.5) / steps;
         const stepLen = len / steps;
-        [0.42, 0.92].forEach(ry => {
+        [0.42, 0.96].forEach(ry => {
           dummy.position.set(seg.x1 + dx * tMid, ry, seg.z1 + dz * tMid);
           dummy.rotation.set(0, angle, 0);
           dummy.scale.set(1, 1, stepLen);
@@ -1974,105 +2273,111 @@ function buildInstancedFences() {
     }
   });
 
-  const postGeo = new THREE.BoxGeometry(0.13, 1.3, 0.13);
-  const postInst = new THREE.InstancedMesh(postGeo, MATS.woodDark, postTransforms.length);
+  const postGeo = new THREE.BoxGeometry(0.15, 1.4, 0.15);
+  const postInst = new THREE.InstancedMesh(postGeo, MATS.planksDark, postTransforms.length);
   postInst.castShadow = true;
   postInst.receiveShadow = true;
   postTransforms.forEach((m, idx) => postInst.setMatrixAt(idx, m));
   scene.add(postInst);
 
-  const railGeo = new THREE.BoxGeometry(0.07, 0.11, 1.0);
-  const railInst = new THREE.InstancedMesh(railGeo, MATS.woodPlank, railTransforms.length);
+  const railGeo = new THREE.BoxGeometry(0.08, 0.13, 1.0);
+  const railInst = new THREE.InstancedMesh(railGeo, MATS.planksFence, railTransforms.length);
   railInst.castShadow = true;
+  railInst.receiveShadow = true;
   railTransforms.forEach((m, idx) => railInst.setMatrixAt(idx, m));
   scene.add(railInst);
+
+  createPenGate('turkey', 'выгула индеек', 4, -9.2, 2.2, 1.45);
+  createPenGate('rabbit', 'крольчатника', -8, 12.2, 2.2, -1.45);
+  createPenGate('goat', 'загона коз', 6, 10.6, 2.2, 1.45);
 }
 
-/* --- INSTANCED СОСНЫ (models/low_poly_pine_tree.glb) --- */
+function createPenGate(species, labelGen, x, zStart, width, openAngle) {
+  const pivot = new THREE.Group();
+  pivot.position.set(x, 0, zStart);
+  scene.add(pivot);
+
+  const topRail = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.13, width - 0.12), MATS.planksDark);
+  topRail.position.set(0, 1.05, width / 2); topRail.castShadow = true;
+  const botRail = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.13, width - 0.12), MATS.planksDark);
+  botRail.position.set(0, 0.36, width / 2); botRail.castShadow = true;
+  const diag = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.11, width * 0.92), MATS.planksFence);
+  diag.position.set(0, 0.7, width / 2); diag.rotation.x = 0.3;
+  const stile1 = new THREE.Mesh(new THREE.BoxGeometry(0.11, 1.15, 0.11), MATS.planksDark);
+  stile1.position.set(0, 0.65, 0.08);
+  const stile2 = stile1.clone();
+  stile2.position.z = width - 0.08;
+  pivot.add(topRail, botRail, diag, stile1, stile2);
+
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.25, width), new THREE.MeshBasicMaterial({ visible: false }));
+  hit.position.set(0, 0.65, width / 2);
+  pivot.add(hit);
+
+  const col = addCollider(x - 0.32, x + 0.32, zStart, zStart + width, 'gate_' + species);
+  worldRefs.gates[species] = { pivot, collider: col, openAngle };
+
+  registerInteractable(hit, {
+    id: 'gate_' + species,
+    title: `🚪 Калитка ${labelGen}`,
+    sub: () => state.pens[species].gateClosed ? 'Закрыта (нажмите, чтобы открыть и войти)' : 'Открыта (закрывайте за собой)',
+    actionText: () => state.pens[species].gateClosed ? 'Открыть калитку' : 'Закрыть калитку',
+    onInteract: () => {
+      state.pens[species].gateClosed = !state.pens[species].gateClosed;
+      syncPenVisuals();
+      saveState();
+    }
+  });
+}
+
+/* --- INSTANCED СОСНЫ И КАМНИ ПО ПЕРИМЕТРУ --- */
 function buildInstancedPines() {
   const spots = [];
-  // Расставляем сосны вдоль краёв карты 80x80 (не загораживая постройки)
-  for (let i = 0; i < 46; i++) {
-    let x, z, tries = 0;
-    do {
-      tries++;
-      const edge = Math.floor(Math.random() * 4);
-      if (edge === 0) { x = -36 + Math.random() * 72; z = -37 + Math.random() * 9; }
-      else if (edge === 1) { x = -36 + Math.random() * 72; z = 28 + Math.random() * 9; }
-      else if (edge === 2) { x = -37 + Math.random() * 9; z = -28 + Math.random() * 56; }
-      else { x = 28 + Math.random() * 9; z = -28 + Math.random() * 56; }
-    } while (
-      tries < 15 && (
-        (x < -20 && z > 20) || // old_house
-        (x > 20 && z < -18)    // barn
-      )
-    );
+  for (let i = 0; i < 48; i++) {
+    const edge = i % 4;
+    let x, z;
+    if (edge === 0)      { x = -35 + Math.random() * 70; z = -36 + Math.random() * 9.5; }
+    else if (edge === 1) { x = -35 + Math.random() * 70; z = 27.5 + Math.random() * 8.5; }
+    else if (edge === 2) { x = -36 + Math.random() * 9.5; z = -27 + Math.random() * 54; }
+    else                 { x = 27.5 + Math.random() * 8.5; z = -27 + Math.random() * 54; }
+
     spots.push({
       x, z,
-      scale: 0.78 + Math.random() * 0.55,
+      scale: 0.78 + Math.random() * 0.56,
       rotY: Math.random() * Math.PI * 2
     });
   }
 
   const gltf = ASSETS.models.pine;
   if (gltf) {
-    createInstancedFromGLTF(gltf, spots, 7.5, true);
-  } else {
-    // Резервные ёлки при отсутствии файла
-    const dummy = new THREE.Object3D();
-    const trunkInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.35, 2.2, 6), MATS.woodDark, spots.length);
-    const crownInst = new THREE.InstancedMesh(new THREE.ConeGeometry(1.9, 5.5, 7), new THREE.MeshStandardMaterial({ color: 0x2c4f2b, roughness: 0.9 }), spots.length);
-    crownInst.castShadow = true;
-    spots.forEach((s, i) => {
-      dummy.position.set(s.x, 1.1 * s.scale, s.z);
-      dummy.scale.setScalar(s.scale);
-      dummy.rotation.set(0, s.rotY, 0);
-      dummy.updateMatrix();
-      trunkInst.setMatrixAt(i, dummy.matrix);
-      dummy.position.set(s.x, 4.3 * s.scale, s.z);
-      dummy.updateMatrix();
-      crownInst.setMatrixAt(i, dummy.matrix);
-    });
-    scene.add(trunkInst, crownInst);
+    createInstancedFromGLTF(gltf, spots, 7.6, true, true);
   }
 }
 
-/* --- INSTANCED ТРАВА (models/realistic_lowpoly_grass.glb без Plane001) --- */
+/* --- INSTANCED ТРАВА --- */
 function buildInstancedGrass() {
   const spots = [];
-  for (let i = 0; i < 210; i++) {
+  for (let i = 0; i < 240; i++) {
     const x = -35 + Math.random() * 70;
     const z = -35 + Math.random() * 70;
-    // Не сажаем траву внутри дома и на центральной дорожке
-    if (x > -21 && x < -11 && z > -17 && z < -7) continue;
-    if (Math.abs(x) < 2.6 && Math.abs(z) < 18) continue;
+    if (x > -20 && x < -10 && z > -15.5 && z < -6.8) continue;
+    if (Math.abs(x) < 2.2 && z > -16 && z < 19) continue;
+    if (x > 7.5 && x < 16.5 && z > -19 && z < -13.5) continue;
+    if (x > 9 && x < 19 && z > 20 && z < 25.5) continue;
+
     spots.push({
       x, z,
-      scale: 0.7 + Math.random() * 0.6,
+      scale: 0.7 + Math.random() * 0.62,
       rotY: Math.random() * Math.PI * 2
     });
   }
 
   const gltf = ASSETS.models.grass;
   if (gltf) {
-    createInstancedFromGLTF(gltf, spots, 0.55, false);
-  } else {
-    const dummy = new THREE.Object3D();
-    const gGeo = new THREE.ConeGeometry(0.22, 0.45, 4);
-    const gMat = new THREE.MeshStandardMaterial({ color: 0x527a39, roughness: 0.95 });
-    const inst = new THREE.InstancedMesh(gGeo, gMat, spots.length);
-    spots.forEach((s, i) => {
-      dummy.position.set(s.x, 0.2 * s.scale, s.z);
-      dummy.rotation.set(0, s.rotY, 0);
-      dummy.scale.setScalar(s.scale);
-      dummy.updateMatrix();
-      inst.setMatrixAt(i, dummy.matrix);
-    });
-    scene.add(inst);
+    createInstancedFromGLTF(gltf, spots, 0.52, false, false);
   }
 }
 
-function createInstancedFromGLTF(gltf, spots, targetHeight, castShadow) {
+function createInstancedFromGLTF(gltf, spots, targetHeight, castShadow, receiveShadow) {
   const root = gltf.scene;
   root.updateMatrixWorld(true);
   const ud = gltf.userData;
@@ -2096,7 +2401,7 @@ function createInstancedFromGLTF(gltf, spots, targetHeight, castShadow) {
     subMatrix.multiplyMatrices(normMatrix, mesh.matrixWorld);
     const inst = new THREE.InstancedMesh(mesh.geometry, mesh.material, spots.length);
     inst.castShadow = castShadow;
-    inst.receiveShadow = true;
+    inst.receiveShadow = receiveShadow;
 
     for (let i = 0; i < spots.length; i++) {
       const s = spots[i];
@@ -2112,9 +2417,9 @@ function createInstancedFromGLTF(gltf, spots, targetHeight, castShadow) {
   });
 }
 
-/* --- СИСТЕМА СНЕГА ДЛЯ ЗИМЫ --- */
+/* --- СНЕГ (ЗИМА) И ДЫМОК ИЗ ТРУБЫ ПЕЧИ --- */
 function buildSnowSystem() {
-  const count = 380;
+  const count = 360;
   const pos = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
     pos[i * 3] = (Math.random() - 0.5) * 44;
@@ -2123,32 +2428,66 @@ function buildSnowSystem() {
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const mat = new THREE.PointsMaterial({
-    color: 0xffffff,
-    size: 0.16,
-    transparent: true,
-    opacity: 0.85
-  });
+  const mat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.16, transparent: true, opacity: 0.85 });
   const pts = new THREE.Points(geo, mat);
   pts.visible = false;
   scene.add(pts);
   worldRefs.snowPoints = pts;
 }
 
+function buildChimneySmoke() {
+  const geo = new THREE.SphereGeometry(0.18, 6, 6);
+  for (let i = 0; i < 10; i++) {
+    const mat = new THREE.MeshBasicMaterial({ color: 0xd9dde0, transparent: true, opacity: 0.4 });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.visible = false;
+    scene.add(mesh);
+    worldRefs.smokePuffs.push({
+      mesh,
+      age: i * 0.45,
+      maxAge: 4.5,
+      driftX: (Math.random() - 0.3) * 0.35,
+      driftZ: (Math.random() - 0.5) * 0.25
+    });
+  }
+}
+
+function updateChimneySmoke(dt) {
+  const on = state.house.stoveOn;
+  const orig = worldRefs.smokeOrigin;
+  for (let i = 0; i < worldRefs.smokePuffs.length; i++) {
+    const p = worldRefs.smokePuffs[i];
+    if (!on) {
+      p.mesh.visible = false;
+      continue;
+    }
+    p.mesh.visible = true;
+    p.age += dt;
+    if (p.age >= p.maxAge) p.age = 0;
+    const t = p.age / p.maxAge;
+    p.mesh.position.set(
+      orig.x + p.driftX * p.age + Math.sin(p.age * 1.5) * 0.12,
+      orig.y + t * 4.4,
+      orig.z + p.driftZ * p.age
+    );
+    const s = 0.7 + t * 2.6;
+    p.mesh.scale.setScalar(s);
+    p.mesh.material.opacity = Math.sin(t * Math.PI) * 0.38;
+  }
+}
+
 /* ============================================================================
    8. 3D-ЖИВОТНЫЕ, АНИМАЦИЯ (AnimationMixer) И ИИ ПРОГУЛКИ
    ============================================================================ */
 
-const animalEntities = new Map(); // animalId -> { data, group, mixer, hitMesh, targetX, targetZ, waitTimer, speed }
+const animalEntities = new Map();
 
 function rebuildAllAnimals3D() {
-  // Очищаем старые
   animalEntities.forEach(ent => {
     scene.remove(ent.group);
     unregisterInteractable(ent.hitMesh);
   });
   animalEntities.clear();
-
   state.animals.forEach(a => spawnAnimal3D(a));
 }
 
@@ -2157,12 +2496,10 @@ function spawnAnimal3D(a) {
   const br = BREEDS[a.breedId];
   const group = new THREE.Group();
 
-  // Вычисляем масштаб по возрасту, полу и породе
   const ageFactor = Math.min(1, 0.45 + 0.55 * (a.ageDays / sp.adultAge));
   const sexFactor = a.sex === 'M' ? 1.12 : 0.96;
   const totalScale = ageFactor * sexFactor * (br ? br.scale : 1.0);
 
-  // Цвет породы (если помесь F1 — смешиваем оттенки родителей!)
   const tintColor = new THREE.Color(br ? br.color : 0xffffff);
   if (a.crossBreedId && BREEDS[a.crossBreedId]) {
     tintColor.lerp(new THREE.Color(BREEDS[a.crossBreedId].color), 0.45);
@@ -2172,7 +2509,6 @@ function spawnAnimal3D(a) {
   const gltf = ASSETS.models[sp.modelKey];
 
   if (gltf) {
-    // SkeletonUtils.clone обязателен для анимированных GLB!
     const clone = SkeletonUtils.clone(gltf.scene);
     const ud = gltf.userData;
     const normScale = (sp.baseHeight * totalScale) / Math.max(0.01, ud.size.y);
@@ -2180,7 +2516,6 @@ function spawnAnimal3D(a) {
     clone.scale.setScalar(normScale);
     clone.position.set(-ud.centerX * normScale, -ud.minY * normScale, -ud.centerZ * normScale);
 
-    // Клонируем материалы, чтобы каждая порода/особь имела свой оттенок
     clone.traverse(obj => {
       if (obj.isMesh) {
         obj.castShadow = true;
@@ -2196,34 +2531,14 @@ function spawnAnimal3D(a) {
 
     if (gltf.animations && gltf.animations.length > 0) {
       mixer = new THREE.AnimationMixer(clone);
-      let clip = null;
-      if (sp.animName) {
-        clip = gltf.animations.find(c => c.name === sp.animName);
-      }
+      let clip = sp.animName ? gltf.animations.find(c => c.name === sp.animName) : null;
       if (!clip) clip = gltf.animations[0];
       const action = mixer.clipAction(clip);
-      action.time = Math.random() * clip.duration; // рассинхрон анимаций
+      action.time = Math.random() * clip.duration;
       action.play();
     }
-  } else {
-    // Резервный силуэт, если модель не загрузилась
-    const h = sp.baseHeight * totalScale;
-    const body = new THREE.Mesh(
-      new THREE.CapsuleGeometry(h * 0.3, h * 0.4, 4, 8),
-      new THREE.MeshStandardMaterial({ color: tintColor, roughness: 0.85 })
-    );
-    body.rotation.x = Math.PI / 2;
-    body.position.y = h * 0.55;
-    body.castShadow = true;
-    const head = new THREE.Mesh(
-      new THREE.SphereGeometry(h * 0.2, 8, 8),
-      new THREE.MeshStandardMaterial({ color: tintColor, roughness: 0.85 })
-    );
-    head.position.set(0, h * 0.85, h * 0.35);
-    group.add(body, head);
   }
 
-  // Невидимый хитбокс для удобного осмотра на телефоне
   const hitH = Math.max(0.65, sp.baseHeight * totalScale * 1.2);
   const hitMesh = new THREE.Mesh(
     new THREE.BoxGeometry(hitH * 0.95, hitH, hitH * 1.1),
@@ -2240,7 +2555,6 @@ function spawnAnimal3D(a) {
     onInteract: () => openAnimalModal(a.id)
   });
 
-  // Позиция внутри своего загона
   const b = sp.penBounds;
   const startX = b.minX + 1.2 + Math.random() * (b.maxX - b.minX - 2.4);
   const startZ = b.minZ + 1.2 + Math.random() * (b.maxZ - b.minZ - 2.4);
@@ -2262,7 +2576,6 @@ function spawnAnimal3D(a) {
 
 function tintClonedMaterial(mat, tintColor) {
   const m = mat.clone();
-  // Мягкое тонирование, сохраняющее детали текстуры
   if (m.map) {
     m.color.copy(new THREE.Color(0xffffff).lerp(tintColor, 0.72));
   } else {
@@ -2316,27 +2629,15 @@ function updateAnimalsAI(dt) {
 }
 
 /* ============================================================================
-   9. СИНХРОНИЗАЦИЯ ВИЗУАЛА (СЕЗОНЫ, КОРМУШКИ, ЯЙЦА, ДВЕРИ, ИНКУБАТОР)
+   9. СИНХРОНИЗАЦИЯ ВИЗУАЛА
    ============================================================================ */
 
 function applySeasonVisuals() {
   const s = SEASONS[state.seasonIndex];
-  scene.background.setHex(s.sky);
-  scene.fog.color.setHex(s.fog);
-  scene.fog.near = s.fogNear;
-  scene.fog.far = s.fogFar;
-
-  dirLight.color.setHex(s.sunColor);
-  dirLight.intensity = s.sunInt;
-  hemiLight.color.setHex(s.hemiSky);
-  hemiLight.groundColor.setHex(s.hemiGround);
-
-  if (worldRefs.groundMat) {
-    worldRefs.groundMat.color.setHex(s.groundTint);
-  }
-  if (worldRefs.snowPoints) {
-    worldRefs.snowPoints.visible = s.snow;
-  }
+  if (worldRefs.groundMat) worldRefs.groundMat.color.setHex(s.groundTint);
+  beddingMaterials.forEach(m => m.color.setHex(s.beddingTint));
+  if (worldRefs.snowPoints) worldRefs.snowPoints.visible = s.snow;
+  updateSkyAndLighting(true);
 }
 
 function syncPenVisuals() {
@@ -2344,8 +2645,10 @@ function syncPenVisuals() {
     if (!mesh) return;
     mesh.visible = pct > 2;
     const ratio = Math.max(0.08, pct / 100);
+    const baseY = mesh.userData.baseY ?? 0.24;
+    const maxH = mesh.userData.maxH ?? 0.22;
     mesh.scale.y = ratio;
-    mesh.position.y = 0.24 + ratio * 0.12;
+    mesh.position.y = baseY + (maxH * ratio) * 0.5;
   };
   setFill(worldRefs.turkeyFeedMesh, state.pens.turkey.feed);
   setFill(worldRefs.turkeyWaterMesh, state.pens.turkey.water);
@@ -2354,7 +2657,6 @@ function syncPenVisuals() {
   setFill(worldRefs.goatFeedMesh, state.pens.goat.feed);
   setFill(worldRefs.goatWaterMesh, state.pens.goat.water);
 
-  // Двери птичника и хлева
   if (worldRefs.turkeyDoorPivot) {
     worldRefs.turkeyDoorPivot.rotation.y = state.pens.turkey.doorClosed ? 0 : -1.55;
     if (worldRefs.turkeyDoorCollider) worldRefs.turkeyDoorCollider.active = state.pens.turkey.doorClosed;
@@ -2364,7 +2666,17 @@ function syncPenVisuals() {
     if (worldRefs.goatDoorCollider) worldRefs.goatDoorCollider.active = state.pens.goat.doorClosed;
   }
 
-  // Яйца в гнёздах индеек
+  ['turkey', 'rabbit', 'goat'].forEach(sp => {
+    const g = worldRefs.gates[sp];
+    if (!g) return;
+    const closed = state.pens[sp].gateClosed;
+    g.pivot.rotation.y = closed ? 0 : g.openAngle;
+    g.collider.active = closed;
+  });
+
+  if (worldRefs.stoveLight) worldRefs.stoveLight.intensity = state.house.stoveOn ? 3.2 : 0;
+  if (worldRefs.stoveGlowMesh) worldRefs.stoveGlowMesh.visible = state.house.stoveOn;
+
   if (worldRefs.turkeyNestEggsGroup) {
     worldRefs.turkeyNestEggsGroup.clear();
     const count = Math.min(9, state.pens.turkey.nestEggs.length);
@@ -2379,7 +2691,6 @@ function syncPenVisuals() {
     }
   }
 
-  // Яйца в инкубаторе и птенцы в брудере
   if (worldRefs.incubatorEggsGroup) {
     worldRefs.incubatorEggsGroup.clear();
     const eggGeo = new THREE.SphereGeometry(0.045, 7, 7);
@@ -2402,23 +2713,19 @@ function syncPenVisuals() {
       worldRefs.brooderChicksGroup.add(m);
     });
   }
-  if (worldRefs.stoveFireMesh) {
-    worldRefs.stoveFireMesh.visible = state.house.stoveOn;
-  }
 }
 
 /* ============================================================================
-   10. ГЕЙМПЛЕЙНЫЕ ДЕЙСТВИЯ: УХОД, СБОР ЯИЦ, ДОЙКА, СМЕНА ДНЯ И СЕЗОНОВ
+   10. ГЕЙМПЛЕЙНЫЕ ДЕЙСТВИЯ
    ============================================================================ */
 
 function refillFeeder(species) {
   const pen = state.pens[species];
   const sp = SPECIES_INFO[species];
-  const invKey = sp.feedType; // grain или hay
+  const invKey = sp.feedType;
   const needKg = Math.ceil(((100 - pen.feed) / 100) * 6);
 
   if (pen.feed >= 96) {
-    // Предложить добавить витамины, если ещё не добавлены
     if (!pen.vitaminsActive && state.inventory.vitamins > 0) {
       state.inventory.vitamins--;
       pen.vitaminsActive = true;
@@ -2440,7 +2747,6 @@ function refillFeeder(species) {
   state.inventory[invKey] = Math.max(0, +(state.inventory[invKey] - used).toFixed(1));
   pen.feed = Math.min(100, pen.feed + (used / 6) * 100);
 
-  // Зимой автоматически подмешиваем витамины, если есть на складе
   if (SEASONS[state.seasonIndex].id === 'winter' && !pen.vitaminsActive && state.inventory.vitamins > 0) {
     state.inventory.vitamins--;
     pen.vitaminsActive = true;
@@ -2495,9 +2801,9 @@ function advanceDay() {
   const report = [];
   const prevSeason = SEASONS[state.seasonIndex];
 
-  // Перевод календаря
   state.day++;
   state.dayInSeason++;
+  state.timeHours = 7.0;
   if (state.dayInSeason > prevSeason.days) {
     state.dayInSeason = 1;
     state.seasonIndex = (state.seasonIndex + 1) % SEASONS.length;
@@ -2510,7 +2816,6 @@ function advanceDay() {
   const isCold = state.tempC <= 2;
   const isWinter = season.id === 'winter';
 
-  // 1. Обработка расхода корма, воды, чистоты и животных по видам
   ['turkey', 'rabbit', 'goat'].forEach(spKey => {
     const sp = SPECIES_INFO[spKey];
     const pen = state.pens[spKey];
@@ -2537,7 +2842,6 @@ function advanceDay() {
     if (!hadWater) report.push(`⚠️ Закончилась вода в загоне: ${sp.plural}.`);
     if (!wasClean) report.push(`🧹 Грязная подстилка (${sp.plural}) снижает здоровье!`);
 
-    // Взрослые самцы для оплодотворения индеек
     const adultMales = group.filter(a => a.sex === 'M' && isAnimalAdult(a) && a.health > 45);
 
     group.forEach(a => {
@@ -2545,14 +2849,9 @@ function advanceDay() {
       a.ageDays++;
       a.milkedToday = false;
 
-      // Сытость
-      if (hadFood && hadWater) {
-        a.hunger = Math.min(100, a.hunger + 15);
-      } else {
-        a.hunger = Math.max(0, a.hunger - 30);
-      }
+      if (hadFood && hadWater) a.hunger = Math.min(100, a.hunger + 15);
+      else a.hunger = Math.max(0, a.hunger - 30);
 
-      // Здоровье с учётом холода, витаминов, чистоты и инбридинга
       let hpDelta = 4;
       if (!hadFood) hpDelta -= 14;
       if (!hadWater) hpDelta -= 16;
@@ -2562,12 +2861,11 @@ function advanceDay() {
         if (doorIssue) hpDelta -= Math.round((1.2 - resist) * 18);
         else if (!pen.vitaminsActive && resist < 0.75) hpDelta -= 7;
       }
-      if (a.inbred) hpDelta -= 2; // ослабленный иммунитет при инбридинге
+      if (a.inbred) hpDelta -= 2;
 
       const maxHp = a.inbred ? 78 : 100;
       a.health = Math.max(15, Math.min(maxHp, a.health + hpDelta));
 
-      // Набор веса
       if (a.hunger > 45 && a.health > 45) {
         const targetW = br.maxWeight * (a.sex === 'M' ? sp.maxWeightBonusM : 1.0)
           * (a.crossBreedId && !a.inbred ? 1.08 : 1.0)
@@ -2578,7 +2876,6 @@ function advanceDay() {
         }
       }
 
-      // Яйцекладка индеек
       if (spKey === 'turkey' && a.sex === 'F' && isAnimalAdult(a) && a.health >= 55 && a.hunger >= 45) {
         const winterPenalty = (isWinter && !pen.vitaminsActive) ? 0.5 : 1.0;
         if (Math.random() < br.eggRate * winterPenalty && state.pens.turkey.nestEggs.length < 9) {
@@ -2602,7 +2899,6 @@ function advanceDay() {
         }
       }
 
-      // Беременность и роды у кроликов и коз
       if ((spKey === 'rabbit' || spKey === 'goat') && a.pregnantDays > 0) {
         a.pregnantDays--;
         if (a.pregnantDays === 0 && a.pendingBirth) {
@@ -2643,7 +2939,6 @@ function advanceDay() {
       }
     });
 
-    // Витамины действуют 1 день в активном корме
     pen.vitaminsActive = false;
   });
 
@@ -2651,7 +2946,6 @@ function advanceDay() {
     report.push(`🥚 В гнёздах индеек лежат свежие яйца (${state.pens.turkey.nestEggs.length} шт.).`);
   }
 
-  // 2. Инкубатор (зависит от температуры и печи в холодный сезон!)
   const temp = state.house.incubatorTemp;
   const houseTooCold = isCold && !state.house.stoveOn;
   const tempGood = temp >= 37.4 && temp <= 37.9 && !houseTooCold;
@@ -2671,10 +2965,7 @@ function advanceDay() {
       egg.daysDone++;
       if (!tempGood) egg.quality -= (houseTooCold ? 26 : 18);
 
-      if (egg.quality <= 20) {
-        spoiled++;
-        return;
-      }
+      if (egg.quality <= 20) { spoiled++; return; }
       if (egg.daysDone >= egg.daysTotal) {
         const sex = Math.random() < 0.5 ? 'M' : 'F';
         state.house.brooderChicks.push({
@@ -2698,7 +2989,6 @@ function advanceDay() {
     if (spoiled > 0) report.push(`⚠️ Из-за нарушения температуры погибло яиц в инкубаторе: ${spoiled} шт.`);
   }
 
-  // 3. Брудер (выращивание птенцов 3 дня до высадки в птичник)
   if (state.house.brooderChicks.length > 0) {
     const stay = [];
     let moved = 0;
@@ -2735,14 +3025,12 @@ function advanceDay() {
     if (moved > 0) report.push(`🦃 Окрепшие индюшата (${moved} шт.) переведены из брудера в птичник!`);
   }
 
-  // Обновляем масштаб всех подросших 3D-животных
   rebuildAllAnimals3D();
   applySeasonVisuals();
   syncPenVisuals();
   saveState();
   updateHUD();
 
-  // Показываем сводку утра
   if (report.length === 0) {
     report.push('✅ Ночь прошла спокойно. Все животные здоровы и сыты!');
   }
@@ -2752,7 +3040,7 @@ function advanceDay() {
 }
 
 /* ============================================================================
-   11. ИНТЕРФЕЙС НОУТБУКА, ИНКУБАТОРА И ОСМОТРА
+   11. ИНТЕРФЕЙС «ФермерОС» (НОУТБУК, ИНКУБАТОР, ОСМОТР)
    ============================================================================ */
 
 let activeModalId = null;
@@ -2776,7 +3064,6 @@ document.querySelectorAll('[data-close]').forEach(btn => {
 
 document.getElementById('btn-quick-guide').addEventListener('click', () => openLaptop('guide'));
 
-/* --- НОУТБУК --- */
 function openLaptop(tab = 'herd') {
   currentLaptopTab = tab;
   document.querySelectorAll('#laptop-tabs .tab-btn').forEach(b => {
@@ -2802,7 +3089,6 @@ function renderLaptopTab(tab) {
   if (tab === 'herd') {
     let html = '';
 
-    // Блок плановой случки для кроликов и коз
     ['rabbit', 'goat'].forEach(spKey => {
       const sp = SPECIES_INFO[spKey];
       const males = state.animals.filter(a => a.species === spKey && a.sex === 'M' && isAnimalAdult(a));
@@ -2862,7 +3148,6 @@ function renderLaptopTab(tab) {
 
     body.innerHTML = html;
 
-    // Живой прогноз скрещивания (чистопородное / F1 / инбридинг)
     ['rabbit', 'goat'].forEach(spKey => {
       const sm = document.getElementById(`sel-m-${spKey}`);
       const sf = document.getElementById(`sel-f-${spKey}`);
@@ -2973,31 +3258,41 @@ function renderLaptopTab(tab) {
       <div class="section-title">🥚 Инкубация индюшиных яиц и брудер</div>
       <div class="guide-box">
         • Для получения <b>оплодотворённых яиц</b> держите в птичнике хотя бы 1 здорового взрослого самца и взрослых самок.<br>
-        • В реальности инкубация индеек длится <b>28 дней</b> (в игре ускорено до <b>7 игровых дней</b> для динамики).<br>
+        • В реальности инкубация индеек длится <b>28 дней</b> (в игре ускорено до <b>7 игровых дней</b>).<br>
         • Оптимальная температура в инкубаторе: <b>37.5 – 37.8°C</b>. Если температура уходит в сторону или зимой не затоплена печь в доме, зародыши гибнут.<br>
         • После вылупления птенцы 3 дня крепнут в <b>брудере под лампой обогрева</b>, затем сами переходят в птичник.
       </div>
 
       <div class="section-title">❄️ Уход по 4 сезонам (Весна • Лето • Осень • Зима)</div>
       <div class="guide-box">
-        • Каждый сезон длится 10 дней. Летом птица и скот отлично растут на свежем воздухе.<br>
-        • <b>Зимой (ниже 0°C):</b> обязательно <b>закрывайте двери</b> птичника и козлятника, <b>топите печь в доме</b> (для инкубатора) и держите на складе <b>витаминный премикс</b> (он автоматически добавится при засыпке корма).<br>
-        • Не забывайте убирать загоны (метла у входа): чистота ниже 40% бьёт по здоровью.
+        • Каждый сезон длится 10 дней. В течение дня солнце плавно проходит от утра до золотого заката и сумерек.<br>
+        • <b>Зимой (ниже 0°C):</b> обязательно <b>закрывайте двери</b> птичника и козлятника, <b>топите печь в доме</b> (для инкубатора) и держите на складе <b>витаминный премикс</b>.<br>
+        • Чтобы зайти в загон, откройте деревянную калитку в заборе.
       </div>
     `;
   } else if (tab === 'system') {
     body.innerHTML = `
-      <div class="section-title">💾 Управление сохранением</div>
+      <div class="section-title">💾 Управление сохранением и временем</div>
       <div class="guide-box">Прогресс автоматически сохраняется в памяти браузера при каждом важном действии и смене дня.</div>
-      <div class="btn-row" style="max-width:420px;">
+      <div class="btn-row" style="max-width:460px;margin-bottom:10px;">
+        <button class="ui-btn blue" onclick="window.__skipToSunset()">🌇 Перемотать к закату (18:45)</button>
         <button class="ui-btn gold" onclick="window.__manualSave()">Сохранить сейчас</button>
+      </div>
+      <div class="btn-row" style="max-width:460px;">
         <button class="ui-btn danger" onclick="window.__resetGame()">Начать заново (сброс)</button>
       </div>
     `;
   }
 }
 
-/* Глобальные обработчики кнопок внутри ноутбука */
+window.__skipToSunset = () => {
+  state.timeHours = 18.75;
+  updateSkyAndLighting(true);
+  updateHUD();
+  closeAllModals();
+  showToast('🌇 Наступает золотой закат!', 'good');
+};
+
 window.__buyAnimal = (breedId, sex) => {
   const b = BREEDS[breedId];
   const sp = SPECIES_INFO[b.species];
@@ -3013,7 +3308,7 @@ window.__buyAnimal = (breedId, sex) => {
     breedId,
     crossBreedId: null,
     sex,
-    ageDays: sp.adultAge, // племенная молодая взрослая особь
+    ageDays: sp.adultAge,
     weightKg: +(b.maxWeight * 0.72 * (sex === 'M' ? sp.maxWeightBonusM : 1.0)).toFixed(2),
     health: 98,
     hunger: 85,
@@ -3070,7 +3365,7 @@ window.__pairAnimals = (spKey) => {
   };
   showToast(
     inbred
-      ? `⚠️ Пара сведена (${m.name} × ${f.name}), но есть риск инбридинга! Ждите потомство через ${f.pregnantDays} дн.`
+      ? `⚠️ Пара сведена (${m.name} × ${f.name}), но есть риск инбридинга! Потомство через ${f.pregnantDays} дн.`
       : `🧬 Удачная селекция! ${f.name} принесёт потомство через ${f.pregnantDays} дн.`,
     inbred ? 'warn' : 'good'
   );
@@ -3206,19 +3501,14 @@ window.__adjIncTemp = (delta) => {
 window.__loadEggToIncubator = () => {
   if (state.inventory.eggsFertile.length === 0 || state.house.incubatorSlots.length >= 8) return;
   const egg = state.inventory.eggsFertile.shift();
-  state.house.incubatorSlots.push({
-    ...egg,
-    daysDone: 0,
-    daysTotal: 7,
-    quality: 100
-  });
+  state.house.incubatorSlots.push({ ...egg, daysDone: 0, daysTotal: 7, quality: 100 });
   syncPenVisuals();
   saveState();
   renderIncubatorModal();
   showToast('🥚 Яйцо заложено в инкубатор! Следите за температурой.', 'good');
 };
 
-/* --- ОСМОТР КОНКРЕТНОГО ЖИВОТНОГО --- */
+/* --- ОСМОТР ЖИВОТНОГО --- */
 function openAnimalModal(animalId) {
   const a = state.animals.find(x => x.id === animalId);
   if (!a) return;
@@ -3270,13 +3560,19 @@ window.__openHerdFromAnimal = () => openLaptop('herd');
    12. ОБНОВЛЕНИЕ HUD
    ============================================================================ */
 
+const hudSeasonEl = document.getElementById('hud-season');
+const hudTimeEl = document.getElementById('hud-time');
+const hudTempEl = document.getElementById('hud-temp');
+const hudMoneyEl = document.getElementById('hud-money');
+const quickStatusEl = document.getElementById('quick-status');
+
 function updateHUD() {
   const s = SEASONS[state.seasonIndex];
-  document.getElementById('hud-season').textContent = `${s.icon} ${s.name} • День ${state.day} (${state.dayInSeason}/${s.days})`;
-  const tEl = document.getElementById('hud-temp');
-  tEl.textContent = `${state.tempC > 0 ? '+' : ''}${state.tempC}°C`;
-  tEl.className = state.tempC <= 2 ? 'hud-cold' : 'hud-warm';
-  document.getElementById('hud-money').textContent = `${state.money.toLocaleString('ru-RU')} ₽`;
+  hudSeasonEl.textContent = `${s.icon} ${s.name} • День ${state.day} (${state.dayInSeason}/${s.days})`;
+  hudTimeEl.textContent = formatGameTime(state.timeHours);
+  hudTempEl.textContent = `${state.tempC > 0 ? '+' : ''}${state.tempC}°C`;
+  hudTempEl.className = state.tempC <= 2 ? 'hud-cold' : 'hud-warm';
+  hudMoneyEl.textContent = `${state.money.toLocaleString('ru-RU')} ₽`;
 
   const chips = [];
   const tCount = state.animals.filter(a => a.species === 'turkey').length;
@@ -3294,23 +3590,23 @@ function updateHUD() {
   }
   if (state.pens.turkey.feed < 20 && tCount > 0) chips.push(`<div class="status-chip alert">⚠️ Мало корма у индеек!</div>`);
   if (state.pens.turkey.water < 20 && tCount > 0) chips.push(`<div class="status-chip alert">⚠️ Мало воды у индеек!</div>`);
+  if (state.timeHours >= 20.5) chips.push(`<div class="status-chip">🌙 Пора спать — кровать в доме</div>`);
 
-  document.getElementById('quick-status').innerHTML = chips.join('');
+  quickStatusEl.innerHTML = chips.join('');
 }
 
 /* ============================================================================
-   13. УПРАВЛЕНИЕ ОТ 1-ГО ЛИЦА (СЕНСОРНЫЙ ДЖОЙСТИК + ПОВОРОТ + КЛАВИАТУРА/МЫШЬ)
+   13. УПРАВЛЕНИЕ ОТ 1-ГО ЛИЦА И НАДЁЖНАЯ ФИЗИКА СТОЛКНОВЕНИЙ
    ============================================================================ */
 
 const player = {
-  pos: new THREE.Vector3(-4.5, 1.65, -7.5), // стартуем во дворе лицом к птичнику и дому
-  yaw: -0.9,
-  pitch: -0.05,
-  radius: 0.42,
+  pos: new THREE.Vector3(-4.2, 1.65, -7.8),
+  yaw: -0.95,
+  pitch: -0.04,
+  radius: 0.44,
   speed: 4.8
 };
 
-// Виртуальный джойстик
 const joyInput = { x: 0, y: 0, touchId: null, originX: 0, originY: 0 };
 const joyZone = document.getElementById('joystick-zone');
 const joyBase = document.getElementById('joy-base');
@@ -3370,7 +3666,6 @@ function updateJoystick(cx, cy) {
   joyStick.style.transform = `translate(${dx}px, ${dy}px)`;
 }
 
-// Поворот камеры пальцем по правой части экрана
 const lookTouch = { id: null, lastX: 0, lastY: 0 };
 const lookZone = document.getElementById('touch-look-zone');
 
@@ -3414,13 +3709,10 @@ const endLook = (e) => {
 lookZone.addEventListener('touchend', endLook);
 lookZone.addEventListener('touchcancel', endLook);
 
-// Поддержка клавиатуры и мыши (если запускать на ПК)
 const keys = {};
 window.addEventListener('keydown', e => {
   keys[e.code] = true;
-  if (e.code === 'KeyE' && !activeModalId && currentTarget) {
-    currentTarget.onInteract();
-  }
+  if (e.code === 'KeyE' && !activeModalId && currentTarget) currentTarget.onInteract();
   if (e.code === 'Escape' && activeModalId) closeAllModals();
 });
 window.addEventListener('keyup', e => { keys[e.code] = false; });
@@ -3437,31 +3729,64 @@ window.addEventListener('mousemove', e => {
   }
 });
 
-// Проверка столкновений игрока с AABB
-function movePlayerWithCollision(dx, dz) {
-  const tryAxis = (nx, nz) => {
-    if (nx < -37.2 || nx > 37.2 || nz < -37.2 || nz > 37.2) return false;
-    const r = player.radius;
+function resolvePlayerCollisions() {
+  player.pos.x = Math.max(-36.8, Math.min(36.8, player.pos.x));
+  player.pos.z = Math.max(-36.8, Math.min(36.8, player.pos.z));
+
+  const r = player.radius;
+  const rSq = r * r;
+
+  for (let pass = 0; pass < 2; pass++) {
     for (let i = 0; i < colliders.length; i++) {
       const c = colliders[i];
       if (!c.active) continue;
-      if (nx + r > c.minX && nx - r < c.maxX && nz + r > c.minZ && nz - r < c.maxZ) {
-        return false;
+
+      const closestX = Math.max(c.minX, Math.min(player.pos.x, c.maxX));
+      const closestZ = Math.max(c.minZ, Math.min(player.pos.z, c.maxZ));
+      const dx = player.pos.x - closestX;
+      const dz = player.pos.z - closestZ;
+      const distSq = dx * dx + dz * dz;
+
+      if (distSq < rSq) {
+        if (distSq > 0.00001) {
+          const dist = Math.sqrt(distSq);
+          const overlap = r - dist;
+          player.pos.x += (dx / dist) * overlap;
+          player.pos.z += (dz / dist) * overlap;
+        } else {
+          const dLeft = Math.abs(player.pos.x - c.minX);
+          const dRight = Math.abs(c.maxX - player.pos.x);
+          const dTop = Math.abs(player.pos.z - c.minZ);
+          const dBot = Math.abs(c.maxZ - player.pos.z);
+          const m = Math.min(dLeft, dRight, dTop, dBot);
+          if (m === dLeft) player.pos.x = c.minX - r;
+          else if (m === dRight) player.pos.x = c.maxX + r;
+          else if (m === dTop) player.pos.z = c.minZ - r;
+          else player.pos.z = c.maxZ + r;
+        }
       }
     }
-    return true;
-  };
+  }
+}
 
-  if (tryAxis(player.pos.x + dx, player.pos.z)) player.pos.x += dx;
-  if (tryAxis(player.pos.x, player.pos.z + dz)) player.pos.z += dz;
+function movePlayerWithCollision(dx, dz) {
+  const dist = Math.hypot(dx, dz);
+  const steps = Math.max(1, Math.ceil(dist / 0.14));
+  const sx = dx / steps;
+  const sz = dz / steps;
+  for (let s = 0; s < steps; s++) {
+    player.pos.x += sx;
+    player.pos.z += sz;
+    resolvePlayerCollisions();
+  }
 }
 
 /* ============================================================================
-   14. RAYCASTING ВЗАИМОДЕЙСТВИЯ ПО ЦЕНТРУ ЭКРАНА
+   14. RAYCASTING ВЗАИМОДЕЙСТВИЯ
    ============================================================================ */
 
 const raycaster = new THREE.Raycaster();
-raycaster.far = 4.0;
+raycaster.far = 4.2;
 const centerNDC = new THREE.Vector2(0, 0);
 
 const crosshair = document.getElementById('crosshair');
@@ -3473,9 +3798,7 @@ const actionBtn = document.getElementById('action-btn');
 let currentTarget = null;
 
 actionBtn.addEventListener('click', () => {
-  if (currentTarget && !activeModalId) {
-    currentTarget.onInteract();
-  }
+  if (currentTarget && !activeModalId) currentTarget.onInteract();
 });
 
 function updateInteractionRay() {
@@ -3510,6 +3833,8 @@ function updateInteractionRay() {
 
 let lastTime = performance.now();
 let rayTick = 0;
+let skyTick = 0;
+let hudTimeTick = 0;
 let fpsFrames = 0;
 let fpsLast = performance.now();
 const fpsEl = document.getElementById('hud-fps');
@@ -3519,7 +3844,6 @@ function animate(now) {
   const dt = Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
 
-  // Счётчик FPS
   fpsFrames++;
   if (now - fpsLast >= 600) {
     const fps = Math.round((fpsFrames * 1000) / (now - fpsLast));
@@ -3528,7 +3852,20 @@ function animate(now) {
     fpsLast = now;
   }
 
-  // Движение игрока
+  if (!activeModalId && state.timeHours < 21.3) {
+    state.timeHours = Math.min(21.3, state.timeHours + dt * 0.026);
+    skyTick += dt;
+    if (skyTick >= 0.2) {
+      skyTick = 0;
+      updateSkyAndLighting(false);
+    }
+    hudTimeTick += dt;
+    if (hudTimeTick >= 1.5) {
+      hudTimeTick = 0;
+      hudTimeEl.textContent = formatGameTime(state.timeHours);
+    }
+  }
+
   if (!activeModalId) {
     let moveForward = -joyInput.y;
     let moveRight = joyInput.x;
@@ -3556,16 +3893,19 @@ function animate(now) {
   camera.rotation.y = player.yaw;
   camera.rotation.x = player.pitch;
 
-  // Сдвигаем теневую камеру вокруг игрока с привязкой к 1 м (без мерцания теней!)
   const sx = Math.round(player.pos.x);
   const sz = Math.round(player.pos.z);
   dirLight.target.position.set(sx, 0, sz);
-  dirLight.position.set(sx + sunOffset.x, sunOffset.y, sz + sunOffset.z);
+  const lightElevY = Math.max(0.18, sunDir.y);
+  dirLight.position.set(sx + sunDir.x * 48, lightElevY * 48, sz + sunDir.z * 48);
 
-  // ИИ и анимация животных
+  if (state.house.stoveOn && worldRefs.stoveLight) {
+    worldRefs.stoveLight.intensity = 3.0 + Math.sin(now * 0.011) * 0.35 + Math.cos(now * 0.023) * 0.2;
+  }
+  updateChimneySmoke(dt);
+
   updateAnimalsAI(dt);
 
-  // Анимация падающего снега зимой
   if (worldRefs.snowPoints && worldRefs.snowPoints.visible) {
     const posArr = worldRefs.snowPoints.geometry.attributes.position.array;
     for (let i = 0; i < posArr.length; i += 3) {
@@ -3576,7 +3916,6 @@ function animate(now) {
     worldRefs.snowPoints.geometry.attributes.position.needsUpdate = true;
   }
 
-  // Raycast взаимодействия каждые 3 кадра (экономим CPU на телефоне)
   rayTick++;
   if (rayTick >= 3) {
     rayTick = 0;
@@ -3587,7 +3926,7 @@ function animate(now) {
 }
 
 /* ============================================================================
-   16. СОБЫТИЯ ОКНА, ПОЛНЫЙ ЭКРАН И ЗАПУСК
+   16. ЗАПУСК
    ============================================================================ */
 
 window.addEventListener('resize', () => {
@@ -3597,11 +3936,8 @@ window.addEventListener('resize', () => {
 });
 
 document.getElementById('btn-fullscreen').addEventListener('click', () => {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen?.().catch(() => {});
-  } else {
-    document.exitFullscreen?.().catch(() => {});
-  }
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+  else document.exitFullscreen?.().catch(() => {});
 });
 
 document.getElementById('dismiss-rotate').addEventListener('click', () => {
@@ -3626,7 +3962,7 @@ async function init() {
     if (screen.orientation && screen.orientation.lock) {
       screen.orientation.lock('landscape').catch(() => {});
     }
-    showToast('Добро пожаловать на ферму! Зайдите в дом к ноутбуку или проведайте индеек.', 'good');
+    showToast('Добро пожаловать на обновлённую ферму! Калитки загонов теперь открываются вручную.', 'good');
   });
 
   requestAnimationFrame(animate);
